@@ -555,8 +555,14 @@ section[id]{scroll-margin-top:84px}
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Email<input type="email" placeholder="you@company.com" style="height: 48px; padding: 0 14px; border: 1px solid #CFCCC1; border-radius: 12px; background: #FAFAF7"></label>
 <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Reason<select style="height: 48px; padding: 0 14px; border: 1px solid #CFCCC1; border-radius: 12px; background: #FAFAF7"><option>Job opportunity</option><option>Design project</option><option>Site supervision / consultancy</option><option>Other</option></select></label>
 <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Message<textarea rows="5" required placeholder="Tell me about the role or project…" style="padding: 12px 14px; border: 1px solid #CFCCC1; border-radius: 12px; background: #FAFAF7; resize: vertical"></textarea></label>
-<button type="submit" style="grid-column: span 2; height: 52px; border: 0; border-radius: 999px; background: #1C3B2C; color: #F3F2EE; font-weight: 600; font-size: 16px; cursor: pointer">Send by email</button>
-<button type="button" id="wa-send" style="grid-column: span 2; height: 52px; border: 1.5px solid #1C3B2C; border-radius: 999px; background: transparent; color: #1C3B2C; font-weight: 600; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"></path></svg>Send on WhatsApp</button>
+<fieldset style="grid-column: span 2; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600">Send via</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label style="flex: 1 1 140px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 1px solid #CFCCC1; border-radius: 12px; background: #FAFAF7; font-size: 15px; font-weight: 600; cursor: pointer"><input type="radio" name="via" value="email" checked style="width: 18px; height: 18px; accent-color: #1C3B2C; margin: 0">Email</label>
+<label style="flex: 1 1 140px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 1px solid #CFCCC1; border-radius: 12px; background: #FAFAF7; font-size: 15px; font-weight: 600; cursor: pointer"><input type="radio" name="via" value="whatsapp" style="width: 18px; height: 18px; accent-color: #1C3B2C; margin: 0">WhatsApp</label>
+</div>
+</fieldset>
+<button type="submit" style="grid-column: span 2; height: 52px; border: 0; border-radius: 999px; background: #1C3B2C; color: #F3F2EE; font-weight: 600; font-size: 16px; cursor: pointer">Send message</button>
 </form>
 </section>
 
@@ -601,9 +607,9 @@ section[id]{scroll-margin-top:84px}
       text: (ar ? 'الاسم: ' : 'Name: ') + n + '\n' + (ar ? 'البريد: ' : 'Email: ') + e + '\n' + (ar ? 'السبب: ' : 'Reason: ') + r + '\n\n' + m };
   }
   f.addEventListener('submit', function(ev){ ev.preventDefault(); if (!f.reportValidity()) return; var b = body();
-    window.location.href = 'mailto:razanyousif008@gmail.com?subject=' + encodeURIComponent(b.subject) + '&body=' + encodeURIComponent(b.text); });
-  document.getElementById('wa-send').addEventListener('click', function(){ if (!f.reportValidity()) return; var b = body();
-    window.open('https://wa.me/966532614304?text=' + encodeURIComponent(b.subject + '\n' + b.text), '_blank', 'noopener'); });
+    var via = (f.querySelector('input[name=via]:checked') || {}).value;
+    if (via === 'whatsapp') window.open('https://wa.me/966532614304?text=' + encodeURIComponent(b.subject + '\n' + b.text), '_blank', 'noopener');
+    else window.location.href = 'mailto:razanyousif008@gmail.com?subject=' + encodeURIComponent(b.subject) + '&body=' + encodeURIComponent(b.text); });
 })();
 </script>
 </body>
