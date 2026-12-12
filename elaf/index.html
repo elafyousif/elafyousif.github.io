@@ -241,13 +241,15 @@ nav.top b{font-size:18px;margin-inline-end:auto;white-space:nowrap}
 .eb{margin:0;font-size:15px;font-weight:600;color:var(--co2)}
 .ci h2{font-size:clamp(34px,4.5vw,52px);line-height:1.1;margin:0}
 .ci p.in{margin:0;font-size:18px;color:var(--mute)}
-.info{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.info>a,.info>.it{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.info>:last-child:nth-child(odd){grid-column:span 2}
+@media(max-width:560px){.info{grid-template-columns:1fr}.info>:last-child:nth-child(odd){grid-column:auto}}
+.info>a,.info>.it{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink)}
 .info>*>div{display:flex;flex-direction:column;gap:2px}
-.info i{flex:none;width:46px;height:46px;border-radius:50%;background:rgba(45,212,191,.15);color:var(--co2);display:grid;place-items:center}.info i svg{width:22px;height:22px}
+.info i{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(45,212,191,.15);color:var(--co2);display:grid;place-items:center}.info i svg{width:22px;height:22px}
 .info a:hover{border-color:var(--co2)}
 .info small{font-size:13.5px;font-weight:600;color:var(--co2)}
-.info span{font-size:18px;font-weight:600;text-align:start}
+.info span{font-size:15.5px;font-weight:600;text-align:start;overflow-wrap:anywhere}
 .cf{flex:1 1 520px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.5vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
 .cf label{display:flex;flex-direction:column;gap:8px;font-size:14.5px;font-weight:600}
 .cf .w2{grid-column:span 2}
@@ -278,14 +280,6 @@ footer b{color:var(--ink)}
 <p class="eb" data-i="ctE">تواصل</p>
 <h2 data-i="ctH">لنعمل معاً</h2>
 <p class="in" data-i="ctP">متاحة لفرص العمل في إدخال البيانات، والشبكات، وتطوير الويب، والدعم التقني في المملكة العربية السعودية. يسعدني تواصلك.</p>
-<div class="info">
-<a href="mailto:elafyousif11@gmail.com"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></i><div><small data-i="lEmail">البريد الإلكتروني</small><span class="en">elafyousif11@gmail.com</span></div></a>
-<a href="tel:+966532553974"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small data-i="lPhone">الجوال</small><span><bdi dir="ltr">+966 53 255 3974</bdi></span></div></a>
-<a href="https://wa.me/966532553974" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></i><div><small data-i="lWa">واتساب</small><span data-i="waT">راسلني مباشرة على واتساب</span></div></a>
-<a href="https://elafyousif.github.io/elaf/" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></i><div><small data-i="lWeb">الموقع الإلكتروني</small><span class="en">elafyousif.github.io/elaf</span></div></a>
-<div class="it"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><small data-i="lLoc">الدولة</small><span data-i="loc">المملكة العربية السعودية</span></div></div>
-</div>
-</div>
 </div>
 <form class="cf" id="cform" novalidate>
 <label><span data-i="fName">الاسم</span><input id="fn" autocomplete="name" data-ph="phName" placeholder="اسمك أو اسم الجهة"></label>
@@ -293,6 +287,13 @@ footer b{color:var(--ink)}
 <label class="w2"><span data-i="fRs">سبب التواصل</span><select id="fs"></select></label>
 <label class="w2"><span data-i="fMsg">الرسالة</span><textarea id="fm" rows="5" data-ph="phMsg" placeholder="اكتب رسالتك هنا…"></textarea></label>
 <div class="w2 via"><span class="vl" data-i="via">طريقة التواصل</span><div class="seg" role="radiogroup"><label><input type="radio" name="via" value="mail" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><b data-i="vMail">البريد الإلكتروني</b></span></label><label><input type="radio" name="via" value="wa"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><b data-i="vWa">واتساب</b></span></label></div></div>
+<div class="info w2">
+<a href="mailto:elafyousif11@gmail.com"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></i><div><small data-i="lEmail">البريد الإلكتروني</small><span class="en">elafyousif11@gmail.com</span></div></a>
+<a href="tel:+966532553974"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small data-i="lPhone">الجوال</small><span><bdi dir="ltr">+966 53 255 3974</bdi></span></div></a>
+<a href="https://wa.me/966532553974" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></i><div><small data-i="lWa">واتساب</small><span data-i="waT">راسلني مباشرة على واتساب</span></div></a>
+<a href="https://elafyousif.github.io/elaf/" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></i><div><small data-i="lWeb">الموقع الإلكتروني</small><span class="en">elafyousif.github.io/elaf</span></div></a>
+<div class="it"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><small data-i="lLoc">الدولة</small><span data-i="loc">المملكة العربية السعودية</span></div></div>
+</div>
 <a class="sb w w2" id="send" rel="noopener" aria-disabled="true"><span id="sendTxt">إرسال بالبريد</span></a>
 <p class="hint" id="fh"></p>
 </form>
