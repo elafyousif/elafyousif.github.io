@@ -252,6 +252,14 @@ nav.top b{font-size:18px;margin-inline-end:auto;white-space:nowrap}
 .cf input,.cf select,.cf textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .cf textarea{padding:12px 14px;min-height:140px;resize:vertical}
 .cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--co2);box-shadow:0 0 0 3px rgba(15,118,110,.25)}
+.via{display:flex;flex-direction:column;gap:8px}.vl{font-size:14.5px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600}
+.seg span svg{width:20px;height:20px}.seg b{font-weight:600}
+.seg input:checked+span{border-color:var(--co2);background:rgba(45,212,191,.14);color:var(--co2)}
+.seg input:focus-visible+span{outline:3px solid var(--amb);outline-offset:2px}
 .sb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none}
 .sb.w{background:var(--co);color:#fff}.sb.m{border:1.5px solid var(--co2);color:var(--co2)}
 .sb svg{width:20px;height:20px}
@@ -280,8 +288,8 @@ footer b{color:var(--ink)}
 <label><span data-i="fCt">البريد أو الجوال</span><input id="fc" placeholder="you@company.com"></label>
 <label class="w2"><span data-i="fRs">سبب التواصل</span><select id="fs"></select></label>
 <label class="w2"><span data-i="fMsg">الرسالة</span><textarea id="fm" rows="5" data-ph="phMsg" placeholder="اكتب رسالتك هنا…"></textarea></label>
-<a class="sb w" id="sw" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-i="sWa">إرسال عبر واتساب</span></a>
-<a class="sb m" id="sm" aria-disabled="true" data-i="sMail">إرسال بالبريد</a>
+<div class="w2 via"><span class="vl" data-i="via">طريقة التواصل</span><div class="seg" role="radiogroup"><label><input type="radio" name="via" value="mail" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><b data-i="vMail">البريد الإلكتروني</b></span></label><label><input type="radio" name="via" value="wa"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><b data-i="vWa">واتساب</b></span></label></div></div>
+<a class="sb w w2" id="send" rel="noopener" aria-disabled="true"><span id="sendTxt">إرسال بالبريد</span></a>
 <p class="hint" id="fh"></p>
 </form>
 </div></section>
@@ -300,9 +308,9 @@ p2H:"Razan Yousif portfolio website",p2D:"A personal website for an architecture
 edH:"Education and professional certifications",deg:"B.Sc. in Information Technology",col:"Cambridge International College",grad:"Graduated: July 2022",
 ctE:"Contact",ctH:"Let's work together",ctP:"Open to roles in data entry, networking, web development and technical support in Saudi Arabia. I'd be glad to hear from you.",
 lEmail:"Email",lPhone:"Phone",lWa:"WhatsApp",waT:"Message me directly on WhatsApp",lLoc:"Location",loc:"Saudi Arabia",
-fName:"Name",fCt:"Email or phone",fRs:"Reason",fMsg:"Message",phName:"Your name or company",phMsg:"Write your message here…",sWa:"Send via WhatsApp",sMail:"Send by email",
+fName:"Name",fCt:"Email or phone",fRs:"Reason",fMsg:"Message",phName:"Your name or company",phMsg:"Write your message here…",sWa:"Send via WhatsApp",sMail:"Send by email",via:"How should I reply?",vMail:"Email",vWa:"WhatsApp",
 foot:"Information Technology · Data Entry · Networking",
-hint0:"Enter your name and message to enable the send buttons.",hint1:"Your message will open ready — just press send in the app.",
+hint0:"Enter your name and message to enable the send button.",hint1:"Your message will open ready — just press send in the app.",
 bName:"Name",bReason:"Reason",bCt:"Contact",
 reasons:["Job opportunity","Project or collaboration","Question","Other"],
 skills:[{t:"System & cloud administration",c:["Microsoft Azure (AZ-900 · AZ-104)","Office 365 Admin","Windows Server (MCSE)","VMware ESXi","Network Fundamentals"]},{t:"Web development",c:["HTML","CSS","Java","Web Design","Full Stack Web & Mobile"]},{t:"Networks, systems & data",c:["Data entry","Data organization & review","Network administration","CCNA","Network+","Microsoft Office: Word · Excel · PowerPoint"]},{t:"Personal skills",c:["Fast learner","Works well under pressure","Creative technical solutions","Team player","Effective communication"]}],
@@ -312,7 +320,7 @@ t2:["Full-image hero and a green and gold visual identity","Arabic / English swi
 dipH:"System Admin and Cloud Administrator Diploma",dipP:"Six courses studied as part of the diploma",
 dip:[["Network Fundamentals","Networking basics","Core concepts, IP addressing and network devices."],["Office 365 Admin","Microsoft 365 administration","Managing users, licenses, email and services."],["AZ-900","Azure fundamentals","Cloud computing concepts and core Azure services."],["AZ-104","Azure administration","Virtual machines, networking, storage and identities in Azure."],["MCSE","Windows Server","Administering Windows Server and Active Directory."],["VMware ESXi","Virtualization","Building and managing virtual machines on ESXi hosts."]],
 certs:[["Full Stack Web and Mobile Development","Afrotech Centre","Sep 21 – Oct 14, 2021"],["CCNA","Four Seasons Centre","Oct 11 – 21, 2020"],["Network+","Four Seasons Centre","Sep 27 – Oct 8, 2020"],["Academic Excellence Skills","Al-Wafer Centre for Training & Human Development","July 2017"]]},
-ar:{hint0:"اكتب الاسم والرسالة لتفعيل زرَّي الإرسال.",hint1:"ستُفتح رسالتك جاهزة — اضغط إرسال في التطبيق.",bName:"الاسم",bReason:"سبب التواصل",bCt:"للتواصل",
+ar:{sWa:"إرسال عبر واتساب",sMail:"إرسال بالبريد",hint0:"اكتب الاسم والرسالة لتفعيل زر الإرسال.",hint1:"ستُفتح رسالتك جاهزة — اضغط إرسال في التطبيق.",bName:"الاسم",bReason:"سبب التواصل",bCt:"للتواصل",
 reasons:["فرصة عمل","مشروع أو تعاون","استفسار","أخرى"],
 skills:[{t:"إدارة الأنظمة والسحابة",c:["Microsoft Azure (AZ-900 · AZ-104)","Office 365 Admin","Windows Server (MCSE)","VMware ESXi","Network Fundamentals"]},{t:"تطوير الويب",c:["HTML","CSS","Java","Web Design","Full Stack Web & Mobile"]},{t:"الشبكات والأنظمة والبيانات",c:["إدخال البيانات","تنظيم البيانات ومراجعتها","إدارة وتشغيل الشبكات","CCNA","Network+","Microsoft Office: Word · Excel · PowerPoint"]},{t:"المهارات الشخصية",c:["سرعة التعلم","العمل تحت الضغط","حلول تقنية مبتكرة","العمل بروح الفريق","التواصل الفعّال"]}],
 depts:[["IT","إدارة الحاسوب وتقنية المعلومات","المساهمة في العمليات التقنية اليومية."],["E","إدارة الخدمات الإلكترونية","الاطلاع على أحدث الأنظمة والخدمات الرقمية المستخدمة."],["$","إدارة الشؤون المالية","الاطلاع على العمليات المالية والإدارية التخصصية."],["R","إدارة المخاطر","فهم وتحليل إجراءات العمل لضمان استمرارية الأعمال من المنظور التقني."]],
@@ -350,14 +358,16 @@ const setLang=l=>{
  lists();upd();
  try{localStorage.setItem('elafLang',l)}catch(e){}
 };
-const sw=$('sw'),sm=$('sm'),fh=$('fh');
+const snd=$('send'),fh=$('fh');
 const upd=()=>{
  const L=T[lang],n=$('fn').value.trim(),m=$('fm').value.trim(),s=$('fs').value,c=$('fc').value.trim();
  const ok=!!(n&&m);
  const body=`${L.bName}: ${n}\n${L.bReason}: ${s}${c?`\n${L.bCt}: ${c}`:''}\n\n${m}`;
- sw.href='https://wa.me/966532553974?text='+encodeURIComponent(body);
- sm.href='mailto:elafyousif11@gmail.com?subject='+encodeURIComponent(s+' — '+n)+'&body='+encodeURIComponent(body);
- sw.setAttribute('aria-disabled',!ok);sm.setAttribute('aria-disabled',!ok);
+ const wa=(document.querySelector('input[name=via]:checked')||{}).value==='wa';
+ snd.href=wa?'https://wa.me/966532553974?text='+encodeURIComponent(body):'mailto:elafyousif11@gmail.com?subject='+encodeURIComponent(s+' — '+n)+'&body='+encodeURIComponent(body);
+ if(wa)snd.target='_blank';else snd.removeAttribute('target');
+ $('sendTxt').textContent=wa?L.sWa:L.sMail;snd.classList.toggle('isw',wa);
+ snd.setAttribute('aria-disabled',!ok);
  fh.textContent=ok?L.hint1:L.hint0;
 };
 $('cform').addEventListener('input',upd);$('cform').addEventListener('change',upd);$('cform').addEventListener('submit',e=>e.preventDefault());
