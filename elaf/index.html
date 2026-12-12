@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Archivo:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#111816);--ink:light-dark(#1d2725,#e6eeeb);--mute:light-dark(#566461,#a4b3af);--zone:light-dark(#eef4f2,#18221f);--line:light-dark(#d7e3df,#2a3834);--card:light-dark(#ffffff,#1c2724);--co:#47736e;--co2:light-dark(#47736e,#94c2ba);--amb:#e8c39e}
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0b1422);--ink:light-dark(#0F1B2D,#e6edf5);--mute:light-dark(#475569,#94A3B8);--zone:light-dark(#EEF2F6,#132238);--line:light-dark(#E2E8F0,#22324a);--card:light-dark(#ffffff,#16263d);--co:#2DD4BF;--co2:light-dark(#0F766E,#5EEAD4);--amb:#2DD4BF}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
@@ -20,6 +20,15 @@ a{color:var(--co2)}
 section{padding-block:clamp(48px,8vw,88px)}
 section[id],header[id]{scroll-margin-top:70px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body nav.top,body .hero,body .degree,body .mock,body .links a,body .lang,body .burger,body .mm a,body .dc .cd,body .sb.w,body .btn.c,body .dept i,body .btn.s{color:#0F1B2D}
+body .lang,body .burger{border-color:rgba(15,27,45,.6)}body .btn.s{border-color:rgba(15,27,45,.6)}
+body .btn.p,body .mm a.c{background:#0F1B2D;color:#fff}
+body .tag{background:#0F1B2D;color:#2DD4BF}body .degree .y{color:#0F1B2D}
+body .stats,body .stats div{border-color:rgba(15,27,45,.25)}body .mm{border-top-color:rgba(15,27,45,.2)}body .mm a{border-bottom-color:rgba(15,27,45,.15)}
+body .links a:hover,body .links a:focus-visible{background:rgba(15,27,45,.1)}
+body .mock .bar{background:rgba(15,27,45,.12)}body .mock .bar i{background:#0F1B2D;opacity:.5}
+body .sb.m{border-color:#0F766E;color:var(--co2)}
+body .mock.rz{color:#fff}body .mock.rz .bar{background:rgba(255,255,255,.15)}body .mock.rz .bar i{background:#fff}
 </style>
 </head>
 <body>
@@ -84,30 +93,11 @@ nav.top b{font-size:18px;margin-inline-end:auto;white-space:nowrap}
 <p class="lead" data-i="lead">متخصصة في تقنية المعلومات والأنظمة، خريجة بكالوريوس تقنية المعلومات. تمتد مهاراتي لتشمل إدارة الأنظمة والسحابة (Microsoft Azure وOffice 365 وWindows Server وVMware ESXi)، وإدارة وتشغيل الشبكات، وتطوير الويب (HTML وCSS وJava)، وإدخال البيانات بدقة وسرعة، وحزمة Microsoft Office. أحمل دبلومة إدارة البنية التحتية والحوسبة الرقمية، وشهادات مهنية في CCNA وNetwork+ وFull Stack Web and Mobile Development، وأتميز بسرعة التعلم وتقديم حلول تقنية مبتكرة.</p>
 <div class="cta"><a class="btn p" href="#contact" data-i="c1">تواصل معي</a><a class="btn s" href="https://one-gate-website.vercel.app/" target="_blank" rel="noopener" data-i="c2">مشاهدة مشروعي</a></div>
 </div>
-<svg class="net" viewBox="0 0 560 420" role="img" aria-label="Network illustration">
-<g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
-<path d="M280 210 L110 90"/><path d="M280 210 L450 90"/><path d="M280 210 L100 320"/><path d="M280 210 L460 320"/><path d="M280 210 L280 380"/>
-<path d="M110 90 L450 90" stroke-dasharray="5 7"/><path d="M100 320 L280 380 L460 320" stroke-dasharray="5 7"/>
+<svg class="net" viewBox="0 0 420 640" role="img" aria-label="Network illustration" style="max-height:560px">
+<g stroke="#0F1B2D" stroke-opacity=".4" stroke-width="1.6" fill="none">
+<line x1="36" y1="84" x2="210" y2="184"/><line x1="210" y1="184" x2="360" y2="72"/><line x1="210" y1="184" x2="186" y2="358"/><line x1="186" y1="358" x2="36" y2="460"/><line x1="186" y1="358" x2="348" y2="484"/><line x1="348" y1="484" x2="260" y2="608"/><line x1="36" y1="84" x2="12" y2="258"/><line x1="12" y1="258" x2="186" y2="358"/>
 </g>
-<g fill="#e8c39e"><circle cx="195" cy="150" r="5"/><circle cx="370" cy="265" r="5"/><circle cx="190" cy="265" r="5"/></g>
-<g transform="translate(220 175)"><rect width="120" height="70" rx="12" fill="#fff"/><rect x="14" y="44" width="92" height="10" rx="3" fill="#47736e" opacity=".2"/>
-<g fill="#8fbf9f"><circle cx="24" cy="49" r="3"/><circle cx="38" cy="49" r="3"/><circle cx="52" cy="49" r="3"/></g>
-<text x="60" y="30" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#47736e">ROUTER</text>
-<path d="M30 0 V-18 M90 0 V-18" stroke="#fff" stroke-width="3"/></g>
-<g transform="translate(40 30)"><rect width="150" height="110" rx="10" fill="#fff"/><rect width="150" height="22" rx="10" fill="#e3eeeb"/>
-<g fill="#47736e"><circle cx="14" cy="11" r="4"/><circle cx="28" cy="11" r="4" opacity=".5"/><circle cx="42" cy="11" r="4" opacity=".3"/></g>
-<text x="75" y="66" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#47736e">&lt;/&gt;</text>
-<rect x="30" y="80" width="90" height="7" rx="3" fill="#47736e" opacity=".25"/><rect x="45" y="93" width="60" height="7" rx="3" fill="#e8c39e"/></g>
-<g transform="translate(395 30)"><rect width="110" height="120" rx="10" fill="#fff"/>
-<g fill="#47736e" opacity=".18"><rect x="12" y="14" width="86" height="24" rx="4"/><rect x="12" y="48" width="86" height="24" rx="4"/><rect x="12" y="82" width="86" height="24" rx="4"/></g>
-<g fill="#8fbf9f"><circle cx="86" cy="26" r="4"/><circle cx="86" cy="60" r="4"/></g><circle cx="86" cy="94" r="4" fill="#e8c39e"/>
-<text x="22" y="31" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#47736e">DATA</text></g>
-<g transform="translate(40 280)"><rect x="10" width="110" height="68" rx="6" fill="#fff"/><rect x="20" y="10" width="90" height="48" rx="3" fill="#e3eeeb"/>
-<text x="65" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#47736e">HTML/CSS</text>
-<path d="M0 72 H130 L122 82 H8 Z" fill="#fff"/></g>
-<g transform="translate(250 340)"><rect width="60" height="70" rx="10" fill="#fff"/><rect x="8" y="10" width="44" height="44" rx="4" fill="#e8c39e"/><circle cx="30" cy="62" r="3" fill="#47736e"/></g>
-<g transform="translate(395 280)"><path d="M30 70 a28 28 0 0 1 4-55 a36 36 0 0 1 68 6 a24 24 0 0 1 10 49 z" fill="#fff"/>
-<text x="62" y="54" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="14" fill="#47736e">CCNA</text></g>
+<g fill="#0F1B2D"><circle cx="36" cy="84" r="7"/><circle cx="210" cy="184" r="11"/><circle cx="360" cy="72" r="6"/><circle cx="186" cy="358" r="8.5"/><circle cx="36" cy="460" r="6"/><circle cx="348" cy="484" r="10"/><circle cx="260" cy="608" r="6"/><circle cx="12" cy="258" r="5"/></g>
 </svg>
 </div>
 <div class="wrap"><div class="stats">
@@ -168,7 +158,7 @@ nav.top b{font-size:18px;margin-inline-end:auto;white-space:nowrap}
 .mock .bar{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;font-size:14px}
 .mock .bar i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.6}
 .mock .bar span{margin-inline-start:10px}
-.mock .screen{margin-top:16px;background:#fff;border-radius:12px;padding:28px;color:#47736e;text-align:center}
+.mock .screen{margin-top:16px;background:#fff;border-radius:12px;padding:28px;color:#0F1B2D;text-align:center}
 .mock .screen strong{font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",sans-serif;display:block}
 .mock .screen em{display:block;margin:14px auto 0;width:60%;height:10px;border-radius:5px;background:var(--amb)}
 .mock.rz{background:#1C3B2C}.mock.rz .screen{background:#F3F2EE;color:#1C3B2C}.mock.rz .screen strong{font-family:Archivo,"Space Grotesk",sans-serif}.mock.rz .screen small{display:block;margin-top:8px;font-size:15px;color:#2F5D46}.mock.rz .screen em{background:#CBB27A}
@@ -249,7 +239,7 @@ nav.top b{font-size:18px;margin-inline-end:auto;white-space:nowrap}
 .cf .w2{grid-column:span 2}
 .cf input,.cf select,.cf textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .cf textarea{padding:12px 14px;min-height:140px;resize:vertical}
-.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--co2);box-shadow:0 0 0 3px rgba(71,115,110,.2)}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--co2);box-shadow:0 0 0 3px rgba(15,118,110,.25)}
 .sb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none}
 .sb.w{background:var(--co);color:#fff}.sb.m{border:1.5px solid var(--co2);color:var(--co2)}
 .sb svg{width:20px;height:20px}
@@ -267,7 +257,7 @@ footer b{color:var(--ink)}
 <h2 data-i="ctH">لنعمل معاً</h2>
 <p class="in" data-i="ctP">متاحة لفرص العمل في إدخال البيانات، والشبكات، وتطوير الويب، والدعم التقني في المملكة العربية السعودية. يسعدني تواصلك.</p>
 <div class="info">
-<a href="mailto:11elafyousif@gmail.com"><small data-i="lEmail">البريد الإلكتروني</small><span class="en">11elafyousif@gmail.com</span></a>
+<a href="mailto:elafyousif11@gmail.com"><small data-i="lEmail">البريد الإلكتروني</small><span class="en">elafyousif11@gmail.com</span></a>
 <a href="tel:+966532553974"><small data-i="lPhone">الجوال</small><span><bdi dir="ltr">+966 53 255 3974</bdi></span></a>
 <a href="https://wa.me/966532553974" target="_blank" rel="noopener"><small data-i="lWa">واتساب</small><span data-i="waT">راسلني مباشرة على واتساب</span></a>
 <div><small data-i="lLoc">الموقع</small><span data-i="loc">المملكة العربية السعودية</span></div>
@@ -354,7 +344,7 @@ const upd=()=>{
  const ok=!!(n&&m);
  const body=`${L.bName}: ${n}\n${L.bReason}: ${s}${c?`\n${L.bCt}: ${c}`:''}\n\n${m}`;
  sw.href='https://wa.me/966532553974?text='+encodeURIComponent(body);
- sm.href='mailto:11elafyousif@gmail.com?subject='+encodeURIComponent(s+' — '+n)+'&body='+encodeURIComponent(body);
+ sm.href='mailto:elafyousif11@gmail.com?subject='+encodeURIComponent(s+' — '+n)+'&body='+encodeURIComponent(body);
  sw.setAttribute('aria-disabled',!ok);sm.setAttribute('aria-disabled',!ok);
  fh.textContent=ok?L.hint1:L.hint0;
 };
