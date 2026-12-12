@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إيلاف كمال | تقنية المعلومات</title>
+<meta name="claude:search" content="موقع بروفايل شخصي بالعربية والإنجليزية لخريجة تقنية معلومات، مع زر لتبديل اللغة وقائمة للجوال، يعرض المقدمة والمهارات والخبرة والمشاريع والتعليم والشهادات ونموذج تواصل عبر واتساب أو البريد. ألوان هادئة أخضر مزرق ورملي مع رسم شبكة حاسوبية. يشبه بورتفوليو أو سيرة ذاتية على الويب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#111816);--ink:light-dark(#1d2725,#e6eeeb);--mute:light-dark(#566461,#a4b3af);--zone:light-dark(#eef4f2,#18221f);--line:light-dark(#d7e3df,#2a3834);--card:light-dark(#ffffff,#1c2724);--co:#47736e;--co2:light-dark(#47736e,#94c2ba);--amb:#e8c39e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:700;margin-bottom:24px}
+a{color:var(--co2)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.en{font-family:"Space Grotesk",sans-serif;direction:ltr;unicode-bidi:isolate}
+section{padding-block:clamp(48px,8vw,88px)}
+section[id],header[id]{scroll-margin-top:70px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:10;background:var(--co);color:#fff}
+nav.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+nav.top b{font-size:18px;margin-inline-end:auto;white-space:nowrap}
+.links{display:flex;gap:2px}
+.links a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.lang,.burger{min-height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:0 16px}
+.lang svg,.burger svg{width:18px;height:18px}
+.burger{display:none;width:44px;padding:0;justify-content:center;border-radius:12px;background:rgba(255,255,255,.12)}
+.lang:focus-visible,.burger:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.mm{display:none;background:var(--co);border-top:1px solid rgba(255,255,255,.2);padding:6px 16px 18px}
+.mm a{display:block;color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.15)}
+.mm a.c{margin-top:14px;border:0;background:#fff;color:var(--co);border-radius:999px;text-align:center}
+@media(max-width:1000px){.links a{padding:8px 8px;font-size:14px}#langTxt{display:none}.lang{padding:0 12px}.lang::after{content:attr(data-s);font-weight:700}}
+@media(max-width:640px){.links{display:none}.burger{display:inline-flex}.mm.open{display:block}}
+@media(min-width:641px){.mm{display:none!important}}
+</style>
+<nav class="top" aria-label="Main">
+<div class="wrap">
+<b data-i="brand">إيلاف كمال</b>
+<div class="links">
+<a href="#about" data-i="n1">نبذة</a><a href="#skills" data-i="n2">المهارات</a><a href="#exp" data-i="n3">الخبرة</a><a href="#project" data-i="n4">المشاريع</a><a href="#edu" data-i="n5">التعليم</a><a href="#contact" data-i="n6">تواصل</a>
+</div>
+<button class="lang" id="langBtn" type="button" aria-label="Switch to English" data-s="EN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langTxt">English</span></button>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mm" aria-label="القائمة"><svg id="icoOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="mm" id="mm">
+<a href="#about" data-i="n1">نبذة</a><a href="#skills" data-i="n2">المهارات</a><a href="#exp" data-i="n3">الخبرة</a><a href="#project" data-i="n4">المشاريع</a><a href="#edu" data-i="n5">التعليم</a><a href="#contact" class="c" data-i="n6c">تواصل معي</a>
+</div>
+</nav>
+
+<style>
+.hero{background:var(--co);color:#fff;padding-block:clamp(40px,6vw,72px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.tag{display:inline-block;background:var(--amb);color:#111;font-weight:700;padding:4px 14px;border-radius:99px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.15}
+.hero .full{opacity:.8;margin:10px 0 18px;font-size:17px}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none}
+.btn.p{background:#fff;color:var(--co)}.btn.s{border:2px solid rgba(255,255,255,.6);color:#fff}
+.btn:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.net{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid rgba(255,255,255,.25)}
+.stats div{padding:20px 16px;border-inline-start:1px solid rgba(255,255,255,.25)}
+.stats div:first-child{border-inline-start:0}
+.stats strong{display:block;font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",sans-serif}
+.stats span{font-size:14px;opacity:.85}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.net{max-width:520px;margin:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.25)}}
+</style>
+<header class="hero" id="about">
+<div class="wrap">
+<div>
+<span class="tag" data-i="tag">متاحة للعمل · المملكة العربية السعودية</span>
+<h1 data-i="name">إيلاف كمال الدين</h1>
+<div class="full" data-i="full">إيلاف كمال الدين يوسف عبد الرحمن — بكالوريوس تقنية المعلومات</div>
+<p class="lead" data-i="lead">متخصصة في تقنية المعلومات والأنظمة، خريجة بكالوريوس تقنية المعلومات. تمتد مهاراتي لتشمل إدارة الأنظمة والسحابة (Microsoft Azure وOffice 365 وWindows Server وVMware ESXi)، وإدارة وتشغيل الشبكات، وتطوير الويب (HTML وCSS وJava)، وإدخال البيانات بدقة وسرعة، وحزمة Microsoft Office. أحمل دبلومة إدارة البنية التحتية والحوسبة الرقمية، وشهادات مهنية في CCNA وNetwork+ وFull Stack Web and Mobile Development، وأتميز بسرعة التعلم وتقديم حلول تقنية مبتكرة.</p>
+<div class="cta"><a class="btn p" href="#contact" data-i="c1">تواصل معي</a><a class="btn s" href="https://one-gate-website.vercel.app/" target="_blank" rel="noopener" data-i="c2">مشاهدة مشروعي</a></div>
+</div>
+<svg class="net" viewBox="0 0 560 420" role="img" aria-label="Network illustration">
+<g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
+<path d="M280 210 L110 90"/><path d="M280 210 L450 90"/><path d="M280 210 L100 320"/><path d="M280 210 L460 320"/><path d="M280 210 L280 380"/>
+<path d="M110 90 L450 90" stroke-dasharray="5 7"/><path d="M100 320 L280 380 L460 320" stroke-dasharray="5 7"/>
+</g>
+<g fill="#e8c39e"><circle cx="195" cy="150" r="5"/><circle cx="370" cy="265" r="5"/><circle cx="190" cy="265" r="5"/></g>
+<g transform="translate(220 175)"><rect width="120" height="70" rx="12" fill="#fff"/><rect x="14" y="44" width="92" height="10" rx="3" fill="#47736e" opacity=".2"/>
+<g fill="#8fbf9f"><circle cx="24" cy="49" r="3"/><circle cx="38" cy="49" r="3"/><circle cx="52" cy="49" r="3"/></g>
+<text x="60" y="30" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#47736e">ROUTER</text>
+<path d="M30 0 V-18 M90 0 V-18" stroke="#fff" stroke-width="3"/></g>
+<g transform="translate(40 30)"><rect width="150" height="110" rx="10" fill="#fff"/><rect width="150" height="22" rx="10" fill="#e3eeeb"/>
+<g fill="#47736e"><circle cx="14" cy="11" r="4"/><circle cx="28" cy="11" r="4" opacity=".5"/><circle cx="42" cy="11" r="4" opacity=".3"/></g>
+<text x="75" y="66" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#47736e">&lt;/&gt;</text>
+<rect x="30" y="80" width="90" height="7" rx="3" fill="#47736e" opacity=".25"/><rect x="45" y="93" width="60" height="7" rx="3" fill="#e8c39e"/></g>
+<g transform="translate(395 30)"><rect width="110" height="120" rx="10" fill="#fff"/>
+<g fill="#47736e" opacity=".18"><rect x="12" y="14" width="86" height="24" rx="4"/><rect x="12" y="48" width="86" height="24" rx="4"/><rect x="12" y="82" width="86" height="24" rx="4"/></g>
+<g fill="#8fbf9f"><circle cx="86" cy="26" r="4"/><circle cx="86" cy="60" r="4"/></g><circle cx="86" cy="94" r="4" fill="#e8c39e"/>
+<text x="22" y="31" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#47736e">DATA</text></g>
+<g transform="translate(40 280)"><rect x="10" width="110" height="68" rx="6" fill="#fff"/><rect x="20" y="10" width="90" height="48" rx="3" fill="#e3eeeb"/>
+<text x="65" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#47736e">HTML/CSS</text>
+<path d="M0 72 H130 L122 82 H8 Z" fill="#fff"/></g>
+<g transform="translate(250 340)"><rect width="60" height="70" rx="10" fill="#fff"/><rect x="8" y="10" width="44" height="44" rx="4" fill="#e8c39e"/><circle cx="30" cy="62" r="3" fill="#47736e"/></g>
+<g transform="translate(395 280)"><path d="M30 70 a28 28 0 0 1 4-55 a36 36 0 0 1 68 6 a24 24 0 0 1 10 49 z" fill="#fff"/>
+<text x="62" y="54" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="14" fill="#47736e">CCNA</text></g>
+</svg>
+</div>
+<div class="wrap"><div class="stats">
+<div><strong>2022</strong><span data-i="s1">تخرج — بكالوريوس تقنية المعلومات</span></div>
+<div><strong>5</strong><span data-i="s2">شهادات ودورات تدريبية</span></div>
+<div><strong>2</strong><span data-i="s3">تدريبان عمليان: مصرفي وصحي</span></div>
+<div><strong>2</strong><span data-i="s4">لغتان: العربية والإنجليزية</span></div>
+</div></div>
+</header>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--zone);border-radius:16px;padding:24px}
+.card h3{font-size:19px;margin-bottom:14px;color:var(--co2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:15px}
+@media(max-width:900px){.skills{grid-template-columns:1fr}}
+</style>
+<section id="skills"><div class="wrap">
+<h2 data-i="skH">مهارات تقنية وشخصية متكاملة</h2>
+<div class="skills" id="skillGrid"></div>
+</div></section>
+
+<style>
+#exp{background:var(--zone)}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;background:var(--bg);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.job .when{font-family:"Space Grotesk",sans-serif;color:var(--co2);font-weight:700}
+.job h3{font-size:22px;margin:6px 0 4px}
+.job .org{color:var(--mute)}
+.dept{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.dept li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.dept li:last-child{border:0}
+.dept i{font-style:normal;width:34px;height:34px;border-radius:9px;background:var(--co);color:#fff;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif}
+.dept b{display:block}
+.dept span{color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.job{grid-template-columns:1fr;gap:12px}}
+</style>
+<section id="exp"><div class="wrap">
+<h2 data-i="exH">الخبرة العملية والتدريب</h2>
+<article class="job" style="margin-bottom:20px">
+<div><div class="when" data-i="dur2">3 أشهر</div>
+<h3 data-i="role2">متدربة تحصيل</h3>
+<div class="org" data-i="org2">مركز سعد رشوان الطبي</div></div>
+<ul class="dept"><li><i>$</i><div><b data-i="d2t">قسم التحصيل</b><span data-i="d2d">تدريب عملي لمدة ثلاثة أشهر في أعمال التحصيل داخل مركز صحي.</span></div></li></ul>
+</article>
+<article class="job">
+<div><div class="when"><span class="en">Aug 23 – Sep 22, 2022</span></div>
+<h3 data-i="role">متدربة تقنية معلومات</h3>
+<div class="org" data-i="org">بنك الفرنسي السوداني — الرئاسة</div></div>
+<ul class="dept" id="depts"></ul>
+</article>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.proj+.proj{margin-top:clamp(48px,7vw,80px)}
+.mock{background:var(--co);border-radius:18px;padding:22px;color:#fff}
+.mock .bar{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;font-size:14px}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.6}
+.mock .bar span{margin-inline-start:10px}
+.mock .screen{margin-top:16px;background:#fff;border-radius:12px;padding:28px;color:#47736e;text-align:center}
+.mock .screen strong{font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",sans-serif;display:block}
+.mock .screen em{display:block;margin:14px auto 0;width:60%;height:10px;border-radius:5px;background:var(--amb)}
+.mock.rz{background:#1C3B2C}.mock.rz .screen{background:#F3F2EE;color:#1C3B2C}.mock.rz .screen strong{font-family:Archivo,"Space Grotesk",sans-serif}.mock.rz .screen small{display:block;margin-top:8px;font-size:15px;color:#2F5D46}.mock.rz .screen em{background:#CBB27A}
+.ticks{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px}
+.ticks li{padding-inline-start:28px;position:relative}
+.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:12px;height:12px;border-radius:3px;background:var(--amb)}
+.btn.c{background:var(--co);color:#fff}
+@media(max-width:820px){.proj{grid-template-columns:1fr}}
+</style>
+<section id="project">
+<div class="wrap proj">
+<div>
+<h2 data-i="p1H">مشروع ون قيت — عمل جماعي حتى الإطلاق</h2>
+<p style="color:var(--mute)" data-i="p1D">موقع شركة One Gate، نُفّذ ضمن فريق بتقسيم واضح للمهام ومتابعة الإنجاز في الوقت المحدد.</p>
+<ul class="ticks" id="ticks1"></ul>
+<a class="btn c" href="https://one-gate-website.vercel.app/" target="_blank" rel="noopener" data-i="visit">زيارة الموقع ←</a>
+</div>
+<div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="en">one-gate-website.vercel.app</span></div><div class="screen"><strong>One Gate</strong><em></em></div></div>
+</div>
+<div class="wrap proj">
+<div>
+<h2 data-i="p2H">موقع بورتفوليو رزان يوسف</h2>
+<p style="color:var(--mute)" data-i="p2D">موقع شخصي لمهندسة معمارية يعرض أعمالها وخبراتها، باللغتين العربية والإنجليزية.</p>
+<ul class="ticks" id="ticks2"></ul>
+<a class="btn c" href="https://elafyousif.github.io/" target="_blank" rel="noopener" data-i="visit">زيارة الموقع ←</a>
+</div>
+<div class="mock rz" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="en">Razan Yousif — Portfolio</span></div><div class="screen"><strong>Razan Yousif</strong><small>Architecture Engineer</small><em></em></div></div>
+</div>
+</section>
+
+<style>
+#edu{background:var(--zone)}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+.degree{background:var(--co);color:#fff;border-radius:16px;padding:28px}
+.degree .y{font:700 48px/1 "Space Grotesk",sans-serif;color:var(--amb)}
+.degree h3{font-size:22px;margin:14px 0 6px}
+.certs{background:var(--bg);border-radius:16px;padding:8px 24px}
+.certs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.certs div:last-child{border:0}
+.certs b{font-size:17px}
+.certs small{grid-column:1;color:var(--mute);font-size:14.5px}
+.certs time{grid-row:1/3;grid-column:2;color:var(--co2);font-weight:700;font-size:14.5px;white-space:nowrap;align-self:center}
+.diph{margin:48px 0 20px}.diph h3{font-size:clamp(22px,3vw,28px)}.diph p{margin:6px 0 0;color:var(--mute)}
+.dip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.dc .cd{align-self:flex-start;background:var(--co);color:#fff;border-radius:999px;padding:4px 14px;font:700 14px "Space Grotesk",sans-serif;direction:ltr}
+.dc h3{font-size:19px;margin-top:6px}
+.dc p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.dip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dip{grid-template-columns:1fr}}
+@media(max-width:820px){.edu{grid-template-columns:1fr}.certs div{grid-template-columns:1fr}.certs time{grid-row:auto;grid-column:1}}
+</style>
+<section id="edu"><div class="wrap">
+<h2 data-i="edH">التعليم والشهادات المهنية</h2>
+<div class="edu">
+<div class="degree"><div class="y">2022</div><h3 data-i="deg">بكالوريوس في تقنية المعلومات</h3>
+<div><span data-i="col">كلية كامبريدج العالمية</span><br><span class="en" style="opacity:.8">Cambridge International College</span></div>
+<p style="opacity:.85;margin-bottom:0" data-i="grad">تاريخ التخرج: يوليو 2022</p></div>
+<div class="certs" id="certs"></div>
+</div>
+<div class="diph"><h3 data-i="dipH">دبلومة إدارة البنية التحتية والحوسبة الرقمية</h3><p data-i="dipP">ستة كورسات درستها ضمن الدبلومة</p></div>
+<div class="dip" id="dip"></div>
+</div></section>
+
+<style>
+.contact .wrap{display:flex;flex-wrap:wrap;gap:56px}
+.ci{flex:1 1 400px;display:flex;flex-direction:column;gap:18px}
+.eb{margin:0;font-size:15px;font-weight:600;color:var(--co2)}
+.ci h2{font-size:clamp(34px,4.5vw,52px);line-height:1.1;margin:0}
+.ci p.in{margin:0;font-size:18px;color:var(--mute)}
+.info{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.info a,.info div{display:flex;flex-direction:column;gap:4px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink)}
+.info a:hover{border-color:var(--co2)}
+.info small{font-size:13.5px;font-weight:600;color:var(--co2)}
+.info span{font-size:18px;font-weight:600;text-align:start}
+.cf{flex:1 1 520px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.5vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
+.cf label{display:flex;flex-direction:column;gap:8px;font-size:14.5px;font-weight:600}
+.cf .w2{grid-column:span 2}
+.cf input,.cf select,.cf textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cf textarea{padding:12px 14px;min-height:140px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--co2);box-shadow:0 0 0 3px rgba(71,115,110,.2)}
+.sb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none}
+.sb.w{background:var(--co);color:#fff}.sb.m{border:1.5px solid var(--co2);color:var(--co2)}
+.sb svg{width:20px;height:20px}
+.sb[aria-disabled=true]{opacity:.45;pointer-events:none}
+.sb:focus-visible,.info a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.hint{grid-column:span 2;margin:0;font-size:13.5px;color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px;font-size:14px;color:var(--mute)}
+footer b{color:var(--ink)}
+@media(max-width:560px){.cf{grid-template-columns:1fr}.cf .w2,.hint{grid-column:auto}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+<div class="ci">
+<p class="eb" data-i="ctE">تواصل</p>
+<h2 data-i="ctH">لنعمل معاً</h2>
+<p class="in" data-i="ctP">متاحة لفرص العمل في إدخال البيانات، والشبكات، وتطوير الويب، والدعم التقني في المملكة العربية السعودية. يسعدني تواصلك.</p>
+<div class="info">
+<a href="mailto:11elafyousif@gmail.com"><small data-i="lEmail">البريد الإلكتروني</small><span class="en">11elafyousif@gmail.com</span></a>
+<a href="tel:+966532553974"><small data-i="lPhone">الجوال</small><span><bdi dir="ltr">+966 53 255 3974</bdi></span></a>
+<a href="https://wa.me/966532553974" target="_blank" rel="noopener"><small data-i="lWa">واتساب</small><span data-i="waT">راسلني مباشرة على واتساب</span></a>
+<div><small data-i="lLoc">الموقع</small><span data-i="loc">المملكة العربية السعودية</span></div>
+</div>
+</div>
+<form class="cf" id="cform" novalidate>
+<label><span data-i="fName">الاسم</span><input id="fn" autocomplete="name" data-ph="phName" placeholder="اسمك أو اسم الجهة"></label>
+<label><span data-i="fCt">البريد أو الجوال</span><input id="fc" placeholder="you@company.com"></label>
+<label class="w2"><span data-i="fRs">سبب التواصل</span><select id="fs"></select></label>
+<label class="w2"><span data-i="fMsg">الرسالة</span><textarea id="fm" rows="5" data-ph="phMsg" placeholder="اكتب رسالتك هنا…"></textarea></label>
+<a class="sb w" id="sw" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-i="sWa">إرسال عبر واتساب</span></a>
+<a class="sb m" id="sm" aria-disabled="true" data-i="sMail">إرسال بالبريد</a>
+<p class="hint" id="fh"></p>
+</form>
+</div></section>
+<footer><div class="wrap"><b data-i="brand">إيلاف كمال</b><span data-i="foot">تقنية المعلومات · إدخال البيانات · الشبكات</span><span>© 2026</span></div></footer>
+
+<script>
+{
+const T={
+en:{brand:"Elaf Kamal",n1:"About",n2:"Skills",n3:"Experience",n4:"Projects",n5:"Education",n6:"Contact",n6c:"Contact me",
+tag:"Open to work · Saudi Arabia",name:"Elaf Kamal Eldin",full:"Elaf Kamal Eldin Yousif Abdelrahman — B.Sc. Information Technology",
+lead:"IT and systems specialist with a B.Sc. in Information Technology. My skills span system and cloud administration (Microsoft Azure, Office 365, Windows Server, VMware ESXi), network administration and operation, web development (HTML, CSS, Java), fast and accurate data entry, and Microsoft Office. I hold a System Admin and Cloud Administrator Diploma and professional certifications in CCNA, Network+ and Full Stack Web and Mobile Development, and I learn fast and bring creative technical solutions.",
+c1:"Contact me",c2:"View my project",s1:"Graduated — B.Sc. IT",s2:"Certifications & courses",s3:"Internships: banking & healthcare",s4:"Languages: Arabic & English",
+skH:"Technical and personal skills",exH:"Experience and training",dur2:"3 months",role2:"Billing & Collections Trainee",org2:"Saad Rashwan Medical Center",d2t:"Collections Department",d2d:"Three months of hands-on training in collections work at a healthcare center.",role:"IT Trainee",org:"Sudanese French Bank — Head Office",
+p1H:"One Gate — teamwork through to launch",p1D:"A company website for One Gate, built as a team with clear task splits and on-time delivery.",visit:"Visit website →",
+p2H:"Razan Yousif portfolio website",p2D:"A personal website for an architecture engineer showcasing her work and experience, in Arabic and English.",
+edH:"Education and professional certifications",deg:"B.Sc. in Information Technology",col:"Cambridge International College",grad:"Graduated: July 2022",
+ctE:"Contact",ctH:"Let's work together",ctP:"Open to roles in data entry, networking, web development and technical support in Saudi Arabia. I'd be glad to hear from you.",
+lEmail:"Email",lPhone:"Phone",lWa:"WhatsApp",waT:"Message me directly on WhatsApp",lLoc:"Location",loc:"Saudi Arabia",
+fName:"Name",fCt:"Email or phone",fRs:"Reason",fMsg:"Message",phName:"Your name or company",phMsg:"Write your message here…",sWa:"Send via WhatsApp",sMail:"Send by email",
+foot:"Information Technology · Data Entry · Networking",
+hint0:"Enter your name and message to enable the send buttons.",hint1:"Your message will open ready — just press send in the app.",
+bName:"Name",bReason:"Reason",bCt:"Contact",
+reasons:["Job opportunity","Project or collaboration","Question","Other"],
+skills:[{t:"System & cloud administration",c:["Microsoft Azure (AZ-900 · AZ-104)","Office 365 Admin","Windows Server (MCSE)","VMware ESXi","Network Fundamentals"]},{t:"Web development",c:["HTML","CSS","Java","Web Design","Full Stack Web & Mobile"]},{t:"Networks, systems & data",c:["Data entry","Data organization & review","Network administration","CCNA","Network+","Microsoft Office: Word · Excel · PowerPoint"]},{t:"Personal skills",c:["Fast learner","Works well under pressure","Creative technical solutions","Team player","Effective communication"]}],
+depts:[["IT","IT & Computer Department","Contributing to daily technical operations."],["E","E-Services Department","Exposure to the latest digital systems and services in use."],["$","Finance Department","Exposure to specialized financial and administrative operations."],["R","Risk Management","Understanding and analysing procedures to ensure business continuity from a technical view."]],
+t1:["Delivering shared tasks to reach project goals","Splitting tasks and tracking progress on schedule","Joining meetings and discussing ideas to raise quality","Supporting the team in problem solving under pressure","Clear communication to keep work running smoothly"],
+t2:["Full-image hero and a green and gold visual identity","Arabic / English switch with right-to-left support","Project gallery with category filters","Mobile-friendly menu and a contact form"],
+dipH:"System Admin and Cloud Administrator Diploma",dipP:"Six courses studied as part of the diploma",
+dip:[["Network Fundamentals","Networking basics","Core concepts, IP addressing and network devices."],["Office 365 Admin","Microsoft 365 administration","Managing users, licenses, email and services."],["AZ-900","Azure fundamentals","Cloud computing concepts and core Azure services."],["AZ-104","Azure administration","Virtual machines, networking, storage and identities in Azure."],["MCSE","Windows Server","Administering Windows Server and Active Directory."],["VMware ESXi","Virtualization","Building and managing virtual machines on ESXi hosts."]],
+certs:[["Full Stack Web and Mobile Development","Afrotech Centre","Sep 21 – Oct 14, 2021"],["CCNA","Four Seasons Centre","Oct 11 – 21, 2020"],["Network+","Four Seasons Centre","Sep 27 – Oct 8, 2020"],["Academic Excellence Skills","Al-Wafer Centre for Training & Human Development","July 2017"]]},
+ar:{hint0:"اكتب الاسم والرسالة لتفعيل زرَّي الإرسال.",hint1:"ستُفتح رسالتك جاهزة — اضغط إرسال في التطبيق.",bName:"الاسم",bReason:"سبب التواصل",bCt:"للتواصل",
+reasons:["فرصة عمل","مشروع أو تعاون","استفسار","أخرى"],
+skills:[{t:"إدارة الأنظمة والسحابة",c:["Microsoft Azure (AZ-900 · AZ-104)","Office 365 Admin","Windows Server (MCSE)","VMware ESXi","Network Fundamentals"]},{t:"تطوير الويب",c:["HTML","CSS","Java","Web Design","Full Stack Web & Mobile"]},{t:"الشبكات والأنظمة والبيانات",c:["إدخال البيانات","تنظيم البيانات ومراجعتها","إدارة وتشغيل الشبكات","CCNA","Network+","Microsoft Office: Word · Excel · PowerPoint"]},{t:"المهارات الشخصية",c:["سرعة التعلم","العمل تحت الضغط","حلول تقنية مبتكرة","العمل بروح الفريق","التواصل الفعّال"]}],
+depts:[["IT","إدارة الحاسوب وتقنية المعلومات","المساهمة في العمليات التقنية اليومية."],["E","إدارة الخدمات الإلكترونية","الاطلاع على أحدث الأنظمة والخدمات الرقمية المستخدمة."],["$","إدارة الشؤون المالية","الاطلاع على العمليات المالية والإدارية التخصصية."],["R","إدارة المخاطر","فهم وتحليل إجراءات العمل لضمان استمرارية الأعمال من المنظور التقني."]],
+t1:["تنفيذ مهام جماعية لتحقيق أهداف المشروع","تقسيم المهام ومتابعة الإنجاز ضمن الوقت المحدد","المشاركة في الاجتماعات ومناقشة الأفكار لتحسين الجودة","دعم الفريق في حل المشكلات والعمل تحت الضغط","تواصل فعّال لضمان سير العمل بسلاسة"],
+t2:["تصميم واجهة بصورة كاملة وهوية بصرية بالأخضر والذهبي","تبديل بين العربية والإنجليزية مع دعم الاتجاه من اليمين لليسار","معرض مشاريع بفلاتر حسب التصنيف","قائمة تنقل متجاوبة مع الجوال ونموذج تواصل"],
+dip:[["Network Fundamentals","أساسيات الشبكات","المفاهيم الأساسية وعناوين IP وأجهزة الشبكة."],["Office 365 Admin","إدارة Microsoft 365","إدارة المستخدمين والتراخيص والبريد والخدمات."],["AZ-900","أساسيات Azure","مفاهيم الحوسبة السحابية وخدمات Azure الأساسية."],["AZ-104","إدارة Azure","الأجهزة الافتراضية والشبكات والتخزين والهويات في Azure."],["MCSE","Windows Server","إدارة Windows Server وActive Directory."],["VMware ESXi","المحاكاة الافتراضية","إنشاء وإدارة الأجهزة الافتراضية على خوادم ESXi."]],
+certs:[["Full Stack Web and Mobile Development","مركز أفروتك (Afrotech)","21 سبتمبر – 14 أكتوبر 2021"],["CCNA","مركز فور سيزونز (Four Seasons)","11 – 21 أكتوبر 2020"],["Network+","مركز فور سيزونز (Four Seasons)","27 سبتمبر – 8 أكتوبر 2020"],["مهارات التفوق الدراسي","مركز الوافر للتدريب والتنمية البشرية","يوليو 2017"]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in T.ar))T.ar[e.dataset.i]=e.textContent});
+document.querySelectorAll('[data-ph]').forEach(e=>{T.ar[e.dataset.ph]=e.placeholder});
+const $=id=>document.getElementById(id);
+let lang='ar';
+const lists=()=>{
+ const L=T[lang];
+ $('skillGrid').innerHTML=L.skills.map(s=>`<div class="card"><h3>${esc(s.t)}</h3><div class="chips">${s.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+ $('depts').innerHTML=L.depts.map(d=>`<li><i>${esc(d[0])}</i><div><b>${esc(d[1])}</b><span>${esc(d[2])}</span></div></li>`).join('');
+ $('ticks1').innerHTML=L.t1.map(t=>`<li>${esc(t)}</li>`).join('');
+ $('ticks2').innerHTML=L.t2.map(t=>`<li>${esc(t)}</li>`).join('');
+ $('dip').innerHTML=L.dip.map(d=>`<article class="dc"><span class="cd">${esc(d[0])}</span><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p></article>`).join('');
+ $('certs').innerHTML=L.certs.map(c=>`<div><b>${esc(c[0])}</b><small>${esc(c[1])}</small><time>${esc(c[2])}</time></div>`).join('');
+ const sel=$('fs'),i=Math.max(0,sel.selectedIndex);
+ sel.innerHTML=L.reasons.map(r=>`<option>${esc(r)}</option>`).join('');sel.selectedIndex=i;
+};
+const setLang=l=>{
+ lang=l;const L=T[l],h=document.documentElement;
+ h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=L[e.dataset.i];if(v!=null)e.textContent=v});
+ document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=L[e.dataset.ph]});
+ $('langTxt').textContent=l==='ar'?'English':'العربية';$('langBtn').dataset.s=l==='ar'?'EN':'ع';
+ if(innerWidth>640)menu(false);
+ $('langBtn').setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');
+ $('burger').setAttribute('aria-label',l==='ar'?'القائمة':'Menu');
+ document.title=l==='ar'?'إيلاف كمال | تقنية المعلومات':'Elaf Kamal | Information Technology';
+ lists();upd();
+ try{localStorage.setItem('elafLang',l)}catch(e){}
+};
+const sw=$('sw'),sm=$('sm'),fh=$('fh');
+const upd=()=>{
+ const L=T[lang],n=$('fn').value.trim(),m=$('fm').value.trim(),s=$('fs').value,c=$('fc').value.trim();
+ const ok=!!(n&&m);
+ const body=`${L.bName}: ${n}\n${L.bReason}: ${s}${c?`\n${L.bCt}: ${c}`:''}\n\n${m}`;
+ sw.href='https://wa.me/966532553974?text='+encodeURIComponent(body);
+ sm.href='mailto:11elafyousif@gmail.com?subject='+encodeURIComponent(s+' — '+n)+'&body='+encodeURIComponent(body);
+ sw.setAttribute('aria-disabled',!ok);sm.setAttribute('aria-disabled',!ok);
+ fh.textContent=ok?L.hint1:L.hint0;
+};
+$('cform').addEventListener('input',upd);$('cform').addEventListener('change',upd);$('cform').addEventListener('submit',e=>e.preventDefault());
+$('langBtn').addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
+addEventListener('resize',()=>{if(innerWidth>640)menu(false)});
+const mm=$('mm'),bg=$('burger');
+function menu(o){mm.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)}
+bg.addEventListener('click',()=>menu(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+let saved='ar';try{saved=localStorage.getItem('elafLang')||'ar'}catch(e){}
+setLang(saved==='en'?'en':'ar');
+}
+</script>
+</body>
+</html>
