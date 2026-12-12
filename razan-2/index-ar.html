@@ -23,8 +23,22 @@ section[id]{scroll-margin-top:84px}
 [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{line-height:1.3 !important}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>
+#hello{position:fixed;inset:0;z-index:100;background:#1C3B2C;color:#F3F2EE;display:grid;place-items:center;text-align:center;cursor:pointer;animation:hlOut .7s ease 2.2s forwards}
+#hello h1{font-family:Archivo,'IBM Plex Sans Arabic',sans-serif;font-weight:800;font-size:clamp(52px,11vw,110px);line-height:1.2;margin:0;animation:hlIn .9s ease both}
+#hello p{margin:10px 0 0;font:600 clamp(16px,2.6vw,22px) Archivo,sans-serif;letter-spacing:.14em;color:#CBB27A;animation:hlIn .9s ease .25s both}
+#hello i{display:block;width:72px;height:4px;border-radius:2px;background:#CBB27A;margin:22px auto 0;animation:hlLine .9s ease .4s both}
+#hello.off{animation:hlOut .4s ease forwards}
+@keyframes hlIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hlLine{from{width:0}to{width:72px}}
+@keyframes hlOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#hello{display:none}}
+</style>
 </head>
 <body>
+<div id="hello" role="presentation"><div><h1>مرحباً</h1><p>WELCOME</p><i></i></div></div>
+<script>{const h=document.getElementById('hello');try{if(sessionStorage.getItem('razanHi'))h.remove();else sessionStorage.setItem('razanHi','1')}catch(e){}h.addEventListener('click',()=>h.classList.add('off'));h.addEventListener('animationend',e=>{if(e.animationName==='hlOut')h.remove()})}</script>
+
 <div dir="rtl" lang="ar" style="font-family: Inter, 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #14201A; background: #F3F2EE; width: 100%">
 
 <!-- NAV -->
