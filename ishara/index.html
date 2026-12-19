@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إشارة — تواصل للصم والبكم</title>
+<meta name="theme-color" content="#2a1745">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f2,#160c24);--ink:light-dark(#1d1027,#f7eefc);--card:light-dark(#ffffff,#24173a);--line:light-dark(#eadbd0,#3b2a54);--mute:light-dark(#6e5f78,#bba9cb);--plum:#2a1745;--coral:#ff6b4a;--sun:#ff8f4f;--ok:#2bb673}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,textarea{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px;width:100%}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+body.loggedout header,body.loggedout main{display:none}
+.login{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:linear-gradient(165deg,#2a1745 0%,#5a1f3d 55%,#ff6b4a 130%);color:#fff}
+.lhero{display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:40px 20px 24px}
+.lhero .lg{width:96px;height:96px;filter:drop-shadow(0 10px 24px #0006)}
+.lhero h1{font-size:clamp(44px,9vw,64px);line-height:1;font-weight:800}
+.lhero p{margin:0;opacity:.85;font-size:18px;max-width:340px}
+.lcard{background:var(--bg);color:var(--ink);border-radius:30px 30px 0 0;padding:26px 20px calc(26px + env(safe-area-inset-bottom));display:grid;gap:12px;width:100%;max-width:520px;margin:0 auto;box-shadow:0 -10px 40px #0004}
+.lcard h2{font-size:26px}
+.lcard label{font-size:15px;color:var(--mute);margin-bottom:-6px}
+.lcard input{min-height:56px;font-size:20px}
+.lroles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lroles button{min-height:64px;background:var(--card);border:2px solid var(--line);font-size:17px;line-height:1.25}
+.lroles button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--plum)}
+.lgo{background:var(--coral);color:#fff;min-height:60px;font-size:21px;margin-top:4px}
+.lnote{font-size:13px;color:var(--mute);text-align:center;margin:0}
+@media(min-width:861px){.login{grid-template-rows:auto;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.lcard{border-radius:30px;margin:40px;max-width:460px}}
+</style>
+<section class="login hidden" id="login" aria-label="تسجيل الدخول">
+  <div class="lhero">
+    <svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ff6b4a"/><path d="M17 33V19a2 2 0 0 1 4 0v8-12a2 2 0 0 1 4 0v12-13a2 2 0 0 1 4 0v13-10a2 2 0 0 1 4 0v14c0 5-4 8-8 8h-1c-3 0-5-1-7-4l-4-6a2 2 0 0 1 3-2z" fill="#fff"/></svg>
+    <h1>إشارة</h1>
+    <p>مكالمات فيديو ودردشة ولغة إشارة، تجمع الصم والبكم بمن حولهم</p>
+  </div>
+  <form class="lcard" id="loginForm" novalidate>
+    <h2>تسجيل الدخول</h2>
+    <label for="lName">اسمك</label>
+    <input id="lName" autocomplete="name" placeholder="مثال: رزان">
+    <label for="lPhone">رقم جوالك</label>
+    <input id="lPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx">
+    <label>من أنت؟</label>
+    <div class="lroles" role="group" aria-label="من أنت">
+      <button type="button" data-r="deaf" aria-pressed="true">أنا أصم / أبكم</button>
+      <button type="button" data-r="hearing" aria-pressed="false">أنا شخص سامع</button>
+    </div>
+    <button class="lgo">دخول</button>
+    <p class="lnote">رقمك هو الذي يتصل بك عليه الآخرون في التطبيق.</p>
+  </form>
+</section>
+
+<style>
+header{background:var(--plum);color:#fff}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-size:32px;font-weight:800}
+.logo small{display:block;opacity:.75;font-size:14px}
+.role{margin-inline-start:auto;display:flex;background:#ffffff1a;border-radius:16px;padding:4px}
+.role button{background:none;color:#fff;min-height:42px}
+.role button[aria-pressed=true]{background:var(--sun);color:var(--plum)}
+.top{position:relative}
+header{position:relative}
+.navrow{display:flex;align-items:center;gap:10px}
+.navrow nav{flex:1}
+.recbtn{position:relative;margin-bottom:4px;width:50px;height:50px;min-height:50px;padding:0;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px #0005;flex:none}
+.recbtn:hover{background:#ff7d60}
+.mebtn{background:var(--sun);color:var(--plum)}.mebtn:hover{background:#ffa36c}
+img.mebtn-img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.recbtn[aria-expanded=true]{background:#d94e2c}
+.recbtn .mb{position:absolute;top:-4px;left:-4px;min-width:22px;height:22px;border-radius:11px;background:#e5383b;color:#fff;font-size:13px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--plum)}
+.recbtn .mb:empty{display:none}
+@media(max-width:860px){.recbtn{width:44px;height:44px;min-height:44px}.navrow{gap:4px}nav{gap:2px}.navrow nav a{padding:11px 10px;font-size:15px}}
+@media(max-width:520px){nav .lg{display:none}.navrow nav a{padding:11px 9px;font-size:14.5px}.recbtn{width:40px;height:40px;min-height:40px}.recbtn svg{width:22px;height:22px}.navrow{gap:3px}}
+@media(max-width:400px){.navrow nav a{padding:11px 6px;font-size:13.5px}}
+@media(max-width:370px){.navrow nav a{padding:10px 4px;font-size:12.5px}.recbtn{width:36px;height:36px;min-height:36px}}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:14px 14px 0 0;opacity:.8}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header>
+  <div class="wrap top">
+    <div class="logo">
+      <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ff6b4a"/><path d="M17 33V19a2 2 0 0 1 4 0v8-12a2 2 0 0 1 4 0v12-13a2 2 0 0 1 4 0v13-10a2 2 0 0 1 4 0v14c0 5-4 8-8 8h-1c-3 0-5-1-7-4l-4-6a2 2 0 0 1 3-2z" fill="#fff"/></svg>
+      <div><b>إشارة</b><small>مكالمات ودردشة ولغة إشارة للصم والبكم</small></div>
+    </div>
+    <div class="role" role="group" aria-label="من أنا">
+      <button id="roleDeaf" aria-pressed="true">أنا أصم / أبكم</button>
+      <button id="roleHear" aria-pressed="false">أنا شخص سامع</button>
+    </div>
+  </div>
+  <div class="navrow wrap">
+  <nav aria-label="الأقسام">
+    <a href="#call" data-v="call">مكالمة فيديو</a>
+    <a href="#talk" data-v="talk"><span class="lg">محادثة </span>وجهاً لوجه</a>
+    <a href="#signs" data-v="signs">لغة الإشارة</a>
+  </nav>
+<button class="recbtn" id="recBtn" type="button" aria-label="المكالمات الأخيرة" aria-expanded="false" title="المكالمات الأخيرة"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="mb" id="missBadge"></span></button>
+<button class="recbtn mebtn" id="meBtn" type="button" aria-label="ملفي الشخصي" title="ملفي الشخصي"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5v2h18v-2c0-2.8-4.6-5-9-5z"/></svg></button>
+  </div>
+</header>
+
+<style>
+main{padding-block:22px 40px}
+.callgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.callgrid{grid-template-columns:minmax(0,1fr)}}
+body:not(.incall) .callgrid{grid-template-columns:minmax(0,1fr)}
+body:not(.incall) .chat,body:not(.incall) .callgrid>aside.chat{display:none}
+.stage{position:relative;background:#120a1d;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-height:74vh;width:100%}
+.stage video{width:100%;height:100%;object-fit:cover;display:block}
+#remoteV{background:#120a1d}
+#localV{position:absolute;top:14px;inset-inline-start:14px;width:28%;max-width:220px;aspect-ratio:3/4;height:auto;border-radius:14px;border:3px solid #fff;transform:scaleX(-1);background:#2a1745}
+.cap{position:absolute;inset-inline:14px;bottom:86px;text-align:center}
+.cap span{display:inline-block;background:#000000c8;color:#fff;font-size:clamp(20px,3.2vw,30px);font-weight:700;padding:8px 18px;border-radius:12px;line-height:1.4}
+.signpop{position:absolute;top:14px;inset-inline-end:14px;background:var(--sun);color:var(--plum);font-weight:800;font-size:22px;padding:10px 18px;border-radius:16px;box-shadow:0 6px 20px #0006}
+.mysign{position:absolute;top:14px;inset-inline-start:14px;margin-top:calc(min(28%,220px)*1.333 + 10px);background:#ffffffe6;color:var(--plum);font-weight:700;font-size:14px;padding:4px 10px;border-radius:10px}
+.bar{position:absolute;bottom:14px;inset-inline:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding-inline:10px}
+.bar button{background:#ffffff26;color:#fff;backdrop-filter:blur(6px);font-size:15px;padding:0 14px}
+.bar button[aria-pressed=true]{background:#fff;color:var(--plum)}
+.bar .end{background:#e5383b;color:#fff}
+.lobby{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:linear-gradient(160deg,#2a1745,#5a1f3d 60%,#ff6b4a)}
+.lobbyBox{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;width:min(460px,100%);display:grid;gap:12px}
+.code{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:10px 14px}
+.code b{font-size:34px;letter-spacing:4px;direction:ltr;flex:1;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>input{flex:1 1 160px}
+.pri{background:var(--coral);color:#fff}
+.sec{background:var(--line);color:var(--ink)}
+.status{font-size:15px;color:var(--mute)}
+.incoming{position:absolute;inset:0;display:grid;place-items:center;background:#120a1de6;color:#fff;text-align:center;padding:20px}
+.incoming h2{font-size:34px;margin-bottom:14px}
+.sp{background:var(--plum);border-radius:18px;color:#fff;display:grid;place-items:center;aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer}
+.sp img,.sp video{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.sp .emo{font-size:clamp(70px,12vw,150px);line-height:1;animation:pop .35s}
+.sp .word{position:absolute;bottom:8px;inset-inline:8px;text-align:center;background:#000b;border-radius:10px;font-weight:800;font-size:clamp(16px,2.4vw,24px);padding:4px 8px}
+.sp .txt{font-size:clamp(30px,5vw,54px);font-weight:800;padding:12px;text-align:center;animation:pop .3s}
+.sp .q{position:absolute;top:8px;inset-inline-start:8px;font-size:13px;background:#ffffff2a;padding:2px 10px;border-radius:8px}
+.sp .idle{opacity:.7;font-size:16px;text-align:center;padding:16px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+body:not(.incall) .stage{aspect-ratio:auto;max-height:none;background:none}
+body:not(.incall) #remoteV,body:not(.incall) #localV{display:none}
+body:not(.incall) .lobby{position:relative;inset:auto;min-height:min(560px,70vh);border-radius:22px}
+@media(max-width:860px){
+  body:not(.incall) .chat{display:none}
+  body:not(.incall) .lobby{min-height:calc(100vh - 170px);min-height:calc(100dvh - 170px);padding:12px;place-items:start center}
+  .lobbyBox{padding:18px}
+  .lobbyBox input{min-height:54px;font-size:20px}
+  .lobbyBox button{min-height:54px;font-size:18px}
+  .lobbyBox .row>input{flex:1 1 100%}
+  .lobbyBox .row>button{flex:1 1 100%}
+  .lobbyBox .ct button{min-height:44px;flex:none}
+  .code b{font-size:28px;letter-spacing:2px}
+  main{padding-block:12px 30px}
+}
+body.incall{overflow:hidden}
+body.incall .stage{position:fixed;inset:0;z-index:50;border-radius:0;aspect-ratio:auto;max-height:none;height:100vh;height:100dvh;background:#000}
+body.incall #remoteV{object-fit:contain;background:#000}
+body.incall #localV{width:22%;max-width:240px}
+body.incall .chat{position:fixed;z-index:60;top:12px;bottom:84px;inset-inline-end:12px;width:min(380px,calc(100vw - 24px));height:auto;min-height:0;box-shadow:0 12px 40px #000a;display:none}
+body.incall.chatopen .chat{display:flex}
+body.incall.chatopen #spCall,body.incall.chatopen .signpop{inset-inline-end:calc(min(380px,100vw - 24px) + 24px)}
+.bar .badge{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--coral);color:#fff;font-size:13px;margin-inline-start:6px;padding:0 6px}
+.bar .badge:empty{display:none}
+body:not(.incall) #bChat,body:not(.incall) #bFull{display:none}
+#spCall{position:absolute;top:14px;inset-inline-end:14px;width:36%;max-width:280px;border:3px solid var(--sun);box-shadow:0 8px 24px #0007}
+</style>
+<main class="wrap">
+
+<section id="v-call" aria-label="مكالمة فيديو">
+  <div class="callgrid">
+    <div>
+      <div class="stage" id="stage">
+        <video id="remoteV" autoplay playsinline></video>
+        <video id="localV" autoplay playsinline muted></video>
+        <div class="signpop hidden" id="signPop"></div>
+        <div class="sp hidden" id="spCall" title="اضغط لإعادة العرض"></div>
+        <div class="mysign hidden" id="mySign"></div>
+        <div class="cap"><span id="capText" class="hidden"></span></div>
+        <div class="bar hidden" id="bar">
+          <button id="bMic" aria-pressed="true">الميكروفون</button>
+          <button id="bCam" aria-pressed="true">الكاميرا</button>
+          <button id="bSign" aria-pressed="false">ترجمة إشاراتي</button>
+          <button id="bCap" aria-pressed="false">ترجمة كلامي لنص</button>
+          <button id="bChat" aria-pressed="false">الدردشة<span class="badge" id="unread"></span></button>
+          <button id="bFull" aria-pressed="false">ملء الشاشة</button>
+          <button class="end" id="bEnd">إنهاء</button>
+        </div>
+        <div class="lobby" id="lobby">
+          <div class="lobbyBox">
+            <form id="regForm" class="hidden" style="display:grid;gap:10px">
+              <h2>سجّل رقم جوالك</h2>
+              <div class="status">رقم جوالك هو الذي يتصل بك عليه الآخرون في التطبيق.</div>
+              <label for="regName" class="status">اسمك</label>
+              <input id="regName" placeholder="مثال: رزان" autocomplete="name">
+              <label for="regPhone" class="status">رقم الجوال</label>
+              <input id="regPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr" autocomplete="tel">
+              <button class="pri">حفظ والمتابعة</button>
+            </form>
+            <div id="dialer" class="hidden" style="display:grid;gap:12px">
+              <h2>ابدأ مكالمة</h2>
+              <div class="code hidden"><div style="flex:1;text-align:center"><small class="status" id="myName"></small><b id="myCode" style="display:block">…</b></div><button class="sec" id="changePhone" type="button">تغيير</button></div>
+              <div class="row hidden" id="linkRow"><button class="sec" id="copyLink" style="flex:1" type="button">نسخ رابط الدعوة</button></div>
+              <label for="peerCode" class="status">اكتب رقم جوال الشخص الذي تريد الاتصال به:</label>
+              <div class="row"><input id="peerCode" type="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"><button class="pri" id="callBtn" type="button">اتصال</button><button class="sec" id="chatBtn" type="button" style="background:var(--plum);color:#fff">دردشة</button></div>
+              <div id="contactsTitle" class="status hidden">جهات الاتصال</div>
+              <div class="contacts" id="contacts"></div>
+              <button class="sec" id="addContactBtn" type="button">إضافة جهة اتصال</button>
+              <form id="contactForm" class="hidden" style="display:grid;gap:8px">
+                <input id="cName" placeholder="الاسم" autocomplete="off">
+                <input id="cPhone" type="tel" inputmode="tel" placeholder="رقم الجوال" dir="ltr" autocomplete="off">
+                <div class="row"><button class="pri" style="flex:1">حفظ</button><button class="sec" type="button" id="cCancel">إلغاء</button></div>
+              </form>
+              <div class="status" id="netStatus">جارٍ الاتصال بالخادم…</div>
+              <button class="logout hidden" type="button" id="logoutBtn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 17l1.4-1.4-2.6-2.6H20v-2H8.8l2.6-2.6L10 7l-5 5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"/></svg>تسجيل الخروج</button>
+            </div>
+<style>
+.lobbyBox{max-height:100%;overflow-y:auto}
+.contacts{display:grid;gap:6px}
+.contacts:empty{display:none}
+.ct{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:6px 6px 6px 6px}
+.ct div{flex:1;padding-inline-start:8px;line-height:1.3}
+.ct small{display:block;color:var(--mute);direction:ltr;text-align:end}
+.ct button{min-height:40px;padding:0 12px;font-size:15px}
+.ct .go{background:var(--ok);color:#fff}
+.ct .x{background:none;color:var(--mute)}
+</style>
+          </div>
+        </div>
+        <div class="incoming hidden" id="incoming">
+          <div><h2>مكالمة واردة</h2><p id="incomingFrom"></p>
+          <div class="row" style="justify-content:center"><button class="pri" id="accept" style="background:var(--ok)">ردّ</button><button class="sec" id="decline">رفض</button></div></div>
+        </div>
+      </div>
+    </div>
+
+<style>
+.chat{background:var(--card);border:2px solid var(--line);border-radius:22px;display:flex;flex-direction:column;height:min(74vh,640px);min-height:440px}
+.chat h3{padding:14px 16px;border-bottom:2px solid var(--line);font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat h3 small{font-size:13px;color:var(--mute);font-weight:500}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 14px;border-radius:16px;font-size:17px}
+.m.me{align-self:flex-start;background:var(--coral);color:#fff;border-end-start-radius:4px}
+.m.them{align-self:flex-end;background:var(--line);border-end-end-radius:4px}
+.m small{display:block;font-size:12px;opacity:.75}
+.m.sys{align-self:center;background:none;color:var(--mute);font-size:14px}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:2px solid var(--line)}
+.quick button{flex:none;background:var(--bg);border:2px solid var(--line);min-height:40px;font-size:15px;font-weight:500}
+.send{display:flex;gap:8px;padding:10px 12px}
+.send button{background:var(--plum);color:#fff}
+</style>
+<style>
+.phone{display:none;position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;animation:slide .22s ease-out}
+.phone.open{display:block}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
+.pbar{position:sticky;top:0;z-index:2;background:var(--plum);color:#fff}.pbar .in{max-width:760px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}.pbar h3{font-size:26px;flex:1}.pback{background:#ffffff22;color:#fff;min-height:46px;padding:0 16px;display:flex;align-items:center;gap:6px}
+.phone .scr{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.phone .notch{display:none}
+.phone .cnt{color:var(--mute);font-size:15px}
+.ptabs{display:flex;gap:6px;padding:6px 16px 10px;border-bottom:1px solid var(--line)}
+.ptabs button{min-height:34px;padding:0 14px;font-size:14px;background:var(--bg);border-radius:20px}
+.ptabs button[aria-pressed=true]{background:var(--plum);color:#fff}
+.plist{overflow-y:auto;flex:1}
+.pi{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.pi .tx{flex:1;line-height:1.3}
+.pi .tx b{display:block;font-size:17px}
+.pi .tx b.miss{color:#e5383b}
+.pi .tx span{font-size:13px;color:var(--mute)}
+.pi .tx i{font-style:normal;font-weight:800;margin-inline-end:4px}
+.pi time{font-size:12px;color:var(--mute);flex:none;text-align:center;line-height:1.3}
+.pcall{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.pempty{padding:40px 20px;text-align:center;color:var(--mute)}
+@media(max-width:860px){.pbar h3{font-size:22px}.phone .scr{padding:0 8px 30px}}
+body.incall .phone{display:none}
+body:not(.incall) .chat{display:none}
+</style>
+    <aside class="phone" id="recentsBox" aria-label="المكالمات الأخيرة">
+      <div class="pbar"><div class="in">
+        <h3>المكالمات الأخيرة</h3>
+        <button class="pback" type="button" id="pClose">→ رجوع</button>
+      </div></div>
+      <div class="scr">
+        <div class="ptabs" role="group" aria-label="تصفية" style="padding-inline:4px;padding-top:14px"><button type="button" id="fAll" aria-pressed="true">الكل</button><button type="button" id="fMiss" aria-pressed="false">الفائتة</button><span class="cnt" id="recCount" style="margin-inline-start:auto;align-self:center"></span></div>
+        <div class="plist" id="recents"></div>
+      </div>
+    </aside>
+    <aside class="chat" aria-label="الدردشة">
+      <div class="cbar"><button type="button" id="cBack">→ رجوع</button><div class="who" id="cWho" role="button" tabindex="0" title="الملف الشخصي"><span id="cAv"></span><div><b id="cName2"></b><small id="cPhone2"></small></div></div><button type="button" class="vid" id="cVid">مكالمة فيديو</button></div>
+<style>
+.cbar{display:none}
+body.chatmode{overflow:hidden}
+body.chatmode .chat{display:flex!important;position:fixed;inset:0;z-index:80;border-radius:0;border:0;height:auto;min-height:0;max-height:none;width:auto;box-shadow:none}
+body.chatmode .cbar{display:flex;align-items:center;gap:10px;background:var(--plum);color:#fff;padding:10px 14px}
+.cbar .who{flex:1;line-height:1.25}
+.cbar b{font-size:20px;display:block}
+.cbar small{opacity:.8;direction:ltr;display:block;text-align:end;font-size:13px}
+.cbar button{background:#ffffff22;color:#fff;min-height:44px;padding:0 14px}
+.cbar .vid{background:var(--coral)}
+body.chatmode .chat h3{font-size:15px;padding:8px 16px}
+body.chatmode .msgs{padding-inline:max(14px,calc((100vw - 760px)/2))}
+body.chatmode .send,body.chatmode .quick{padding-inline:max(12px,calc((100vw - 760px)/2))}
+.ct .ch{background:var(--plum);color:#fff}
+@media(max-width:520px){.lobbyBox .ct button{padding:0 9px;font-size:14px}.ct div{padding-inline-start:4px}}
+</style>
+      <h3>الدردشة <small id="peerInfo">غير متصل</small></h3>
+      <div class="hearmode" id="hearBox" role="group" aria-label="طريقة استقبال رسائل الطرف الأصم">
+        <span>استقبل رسائل وإشارات الطرف الآخر:</span>
+        <button type="button" data-h="text">كتابة</button><button type="button" data-h="voice">صوت</button><button type="button" data-h="both">كتابة وصوت</button>
+      </div>
+<style>
+.hearmode{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;border-bottom:2px solid var(--line);font-size:14px}
+.hearmode span{color:var(--mute);width:100%}
+.hearmode button{min-height:38px;font-size:15px;background:var(--bg);border:2px solid var(--line);flex:1}
+.hearmode button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+</style>
+      <div class="msgs" id="msgs" aria-live="polite"><div class="m sys">الرسائل والإشارات والكلام المترجم يظهر هنا</div></div>
+      <div class="quick" id="quickCall"></div>
+      <form class="send" id="sendForm"><button type="button" class="clipbtn" id="clipChatBtn" aria-label="صوّر مقطعاً بالإشارة" title="صوّر مقطعاً بالإشارة"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></button><input id="msgIn" placeholder="اكتب رسالة…" autocomplete="off"><button>إرسال</button></form>
+    </aside>
+  </div>
+</section>
+
+<style>
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.talk{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px;align-content:start}
+.panel h2{font-size:24px}
+.panel p{margin:0;color:var(--mute);font-size:15px}
+.big{min-height:180px;background:var(--plum);color:#fff;border-radius:18px;padding:18px;font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.big i{opacity:.6;font-style:normal}
+.mic{background:var(--coral);color:#fff;min-height:58px;font-size:20px}
+.mic[aria-pressed=true]{background:#e5383b}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.phr button{background:var(--bg);border:2px solid var(--line);min-height:56px;font-size:16px;line-height:1.3;padding:6px 10px}
+.phr button:active{background:var(--sun)}
+.size{display:flex;gap:6px;align-items:center}
+.size button{background:var(--line);min-height:40px;padding:0 12px}
+.camtalk{position:relative;border-radius:18px;overflow:hidden;background:#120a1d;aspect-ratio:4/3}
+.camtalk video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camtalk .live{position:absolute;bottom:10px;inset-inline:10px;text-align:center;color:#fff;font-weight:700;background:#0009;border-radius:12px;padding:6px}
+.history{display:grid;gap:6px;max-height:220px;overflow-y:auto}
+.history div{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.history b{color:var(--coral)}
+</style>
+<section id="v-talk" aria-label="محادثة وجهاً لوجه" class="hidden">
+<style>
+.tswitch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:6px;margin-bottom:14px}
+.tswitch button{min-height:54px;font-size:17px;background:none}
+.tswitch button[aria-pressed=true]{background:var(--sun);color:var(--plum)}
+.tlead{margin:-4px 0 14px;color:var(--mute);font-size:15px;text-align:center}
+.talk .who{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:2px 12px;background:var(--line);color:var(--ink);justify-self:start}
+.talk .panel.me{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 35%,transparent)}
+.talk .panel.me .who{background:var(--sun);color:var(--plum)}
+.talk.mode-deaf .p-deaf,.talk.mode-hearing .p-hear{order:-1}
+.said{background:var(--coral);color:#fff;border-radius:18px;padding:16px;font-size:clamp(24px,3.6vw,34px);font-weight:700;line-height:1.35;min-height:90px;overflow-wrap:anywhere}
+.said i{opacity:.75;font-style:normal;font-size:.7em}
+.talk.mode-deaf .said{display:none}
+.tx-d,.tx-h{display:none}
+.mode-deaf .tx-d,.mode-hearing .tx-h{display:inline}
+</style>
+  <div class="tswitch" role="group" aria-label="من يستخدم هذا الجهاز">
+    <button type="button" data-tr="deaf" aria-pressed="true">أنا أصم / أبكم</button>
+    <button type="button" data-tr="hearing" aria-pressed="false">أنا شخص سامع</button>
+  </div>
+  <p class="tlead"><span class="tx-d">الكلام الموجّه لك يظهر مكتوباً وبالإشارة، وردّك ينطقه الجهاز بصوت.</span><span class="tx-h">كلامك يظهر للشخص الأصم مكتوباً وبالإشارة، وردّه تسمعه بصوت وتقرؤه.</span></p>
+  <div class="talk mode-deaf" id="talkWrap">
+    <div class="panel p-hear">
+      <span class="who"><span class="tx-d">الشخص السامع</span><span class="tx-h">أنت</span></span>
+      <h2><span class="tx-d">ما يقوله لك الشخص السامع</span><span class="tx-h">تكلّم مع الشخص الأصم</span></h2>
+      <p><span class="tx-d">اطلب منه يضغط «ابدأ الاستماع» ويتكلم، فيظهر كلامه هنا مكتوباً وبالإشارة.</span><span class="tx-h">اضغط «ابدأ الاستماع» وتكلّم، فيظهر كلامك هنا بخط كبير وبالإشارة ليقرأه الشخص الأصم.</span></p>
+      <div class="big" id="heard"><i>سيظهر الكلام هنا…</i></div>
+      <div class="sp" id="spTalk" style="max-width:340px;width:100%;justify-self:center" title="اضغط لإعادة العرض"></div>
+      <div class="row">
+        <button class="mic" id="talkMic" aria-pressed="false" style="flex:1">ابدأ الاستماع</button>
+        <div class="size"><button id="fsDown" aria-label="تصغير الخط">أ-</button><button id="fsUp" aria-label="تكبير الخط">أ+</button></div>
+      </div>
+      <div class="history" id="talkHist"></div>
+    </div>
+    <div class="panel p-deaf">
+      <span class="who"><span class="tx-d">أنت</span><span class="tx-h">الشخص الأصم</span></span>
+      <h2><span class="tx-d">ردّك على الشخص السامع</span><span class="tx-h">ما يقوله لك الشخص الأصم</span></h2>
+      <div class="said" id="saidBig"><i>ما يكتبه الشخص الأصم أو يشير به يظهر هنا وتسمعه بصوت…</i></div>
+      <p><span class="tx-d">اكتب أو اضغط عبارة جاهزة فينطقها الجهاز بصوت مسموع، أو استخدم الإشارة أمام الكاميرا.</span><span class="tx-h">أعطِ الجهاز للشخص الأصم ليكتب أو يضغط عبارة أو يستخدم الإشارة أمام الكاميرا.</span></p>
+      <form class="row" id="speakForm"><input id="speakIn" placeholder="اكتب ما تريد قوله…" autocomplete="off"><button class="pri">انطق</button></form>
+      <div class="phr" id="quickTalk"></div>
+      <button class="pri clipwide" type="button" id="clipTalkBtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>صوّر مقطعاً بالإشارة وترجمه</button>
+      <button class="sec" id="talkCamBtn">ترجمة إشاراتي إلى صوت</button>
+      <div class="camtalk hidden" id="talkCamBox"><video id="talkV" autoplay playsinline muted></video><div class="live" id="talkLive">جارٍ تحميل نموذج الإشارات…</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.intro{background:var(--coral);color:#fff;border-radius:22px;padding:22px;display:grid;gap:10px;align-content:start}
+.intro h2{font-size:clamp(28px,4vw,40px)}
+.intro p{margin:0;font-size:17px}
+.intro ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:18px}
+.g{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:6px;transition:transform .15s,border-color .15s}
+.g.on{border-color:var(--sun);transform:scale(1.03);box-shadow:0 0 0 4px var(--sun)}
+.g .e{font-size:52px;line-height:1}
+.g h3{font-size:19px}
+.g p{margin:0;font-size:14px;color:var(--mute)}
+.g label{font-size:13px;color:var(--mute)}
+.g input{padding:8px 12px;font-size:16px}
+.tips{margin-top:22px}
+.tips h2{font-size:26px;margin-bottom:10px}
+.tips ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;padding:0;margin:0;list-style:none;counter-reset:t}
+.tips li{background:var(--card);border-inline-start:5px solid var(--coral);border-radius:14px;padding:12px 14px;font-size:16px}
+</style>
+<section id="v-signs" aria-label="لغة الإشارة" class="hidden">
+  <div class="hero">
+    <div class="intro">
+      <h2>الكاميرا تقرأ الإشارة، والتطبيق ينطقها للشخص السامع</h2>
+      <p>أثناء المكالمة أو المحادثة وجهاً لوجه، يتعرّف التطبيق على إشارات اليد التالية ويحوّلها إلى نص وصوت. يمكنك تغيير معنى كل إشارة بما يناسبك.</p>
+      <ul><li>ضع يداً واحدة أمام الكاميرا في إضاءة جيدة.</li><li>ثبّت الإشارة نحو نصف ثانية حتى تُرسَل.</li><li>هذه مجموعة إشارات أساسية للتواصل السريع، وليست ترجمة كاملة للغة الإشارة.</li></ul>
+      <button class="sec" id="practiceBtn" style="background:#fff;color:var(--plum)">جرّب الإشارات بالكاميرا</button>
+    </div>
+    <div class="camtalk" id="practiceBox" style="aspect-ratio:auto;min-height:280px">
+      <video id="practiceV" autoplay playsinline muted></video>
+      <div class="live" id="practiceLive">اضغط «جرّب الإشارات بالكاميرا» لتشغيل الكاميرا</div>
+    </div>
+  </div>
+  <div class="gs" id="gs"></div>
+
+<style>
+.dict{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.dict{grid-template-columns:minmax(0,1fr)}}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.de{background:var(--bg);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:grid}
+.de img,.de video{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+.de div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;font-weight:700}
+.de button{min-height:34px;padding:0 10px;background:var(--line);font-size:13px}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:14px;font-weight:700;cursor:pointer}
+</style>
+  <div class="dict">
+    <div class="panel">
+      <h2>قاموس لغة الإشارة</h2>
+      <p>كل كلام أو رسالة تصل للشخص الأصم تُعرض بالإشارات بالترتيب. الإشارات التسع أعلاه موجودة مسبقاً. أضف هنا صورة أو GIF أو فيديو قصيراً لأي كلمة من قاموس لغة الإشارة المعتمد لديكم. وإذا أضفت حروف الأبجدية (كل حرف وحده، مثل «ب»)، يتهجّى التطبيق تلقائياً أي كلمة ليس لها إشارة.</p>
+      <form class="row" id="dictForm">
+        <input id="dWord" placeholder="الكلمة أو الحرف، مثال: ماء أو ب" autocomplete="off">
+        <label class="filebtn sec" for="dFile" id="dFileLbl">اختر صورة أو فيديو</label><input id="dFile" type="file" accept="image/*,video/*" hidden>
+        <button class="pri">إضافة</button>
+      </form>
+      <div class="row">
+        <button class="sec" id="dExport" type="button">تصدير القاموس</button>
+        <label class="filebtn sec" for="dImport">استيراد قاموس</label><input type="file" id="dImport" accept=".json,application/json" hidden>
+      </div>
+      <div class="dl" id="dList"></div>
+    </div>
+    <div class="panel">
+      <h2>جرّب: حوّل نصاً إلى إشارات</h2>
+      <form class="row" id="tryForm"><input id="tryIn" placeholder="مثال: السلام عليكم شكرا" autocomplete="off"><button class="pri">اعرض</button></form>
+      <div class="sp" id="spTry" title="اضغط لإعادة العرض"></div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h2>نصائح للشخص السامع عند التواصل مع الأصم</h2>
+    <ol>
+      <li>واجه الشخص مباشرة وتأكد أن وجهك واضح ومضاء، فكثيرون يقرؤون الشفاه.</li>
+      <li>تكلّم بوضوح وبسرعة عادية، دون صراخ أو مبالغة في حركة الشفاه.</li>
+      <li>المس الكتف بلطف أو لوّح بيدك لجذب الانتباه قبل الكلام.</li>
+      <li>استخدم الكتابة أو هذا التطبيق عند الحاجة، ولا تتردد في إعادة العبارة بصيغة أخرى.</li>
+      <li>كلّم الشخص نفسه لا المترجم أو المرافق.</li>
+      <li>تحلَّ بالصبر وأعطِ الوقت الكافي للرد.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<style>
+.prof{position:fixed;inset:0;z-index:85;background:var(--bg);overflow-y:auto;animation:slide .22s ease-out}
+.pwrap{max-width:620px;margin:0 auto;padding:0 16px 40px;display:grid;gap:16px}
+.phead{display:grid;justify-items:center;gap:6px;text-align:center;padding:26px 16px 22px;margin-inline:-16px;background:linear-gradient(180deg,var(--plum),#4a1f45);color:#fff}
+.phead .av{box-shadow:0 0 0 5px #ffffff30}
+.phead h2{font-size:30px;margin-top:6px}
+.pnum{font-size:22px;letter-spacing:1px;opacity:.9}
+.chip{display:inline-block;background:var(--sun);color:var(--plum);font-weight:700;font-size:14px;border-radius:20px;padding:3px 14px}
+.pphoto{font-size:14px;text-decoration:underline;cursor:pointer;opacity:.85}
+.pact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pact button{display:grid;justify-items:center;gap:4px;padding:12px 6px;min-height:84px;background:var(--card);border:2px solid var(--line);font-size:15px}
+.pact button span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pstats div{background:var(--card);border-radius:16px;padding:12px;text-align:center;display:grid;gap:2px}
+.pstats b{font-size:20px;line-height:1.2}
+.pstats span{font-size:13px;color:var(--mute)}
+.pbox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.pbox label{font-size:14px;color:var(--mute)}
+.danger{background:#fde4e4;color:#c22}
+.logout{display:flex;align-items:center;justify-content:center;gap:8px;background:none;color:#c22;border:2px solid #f3c4c4;margin-top:6px}
+.logout:hover{background:#fde4e4}
+img.av{object-fit:cover;display:block}
+.ctn{flex:1;display:flex;align-items:center;gap:10px;background:none;text-align:start;padding:4px;min-height:52px;line-height:1.25}
+.lobbyBox .ct .ctn{min-height:52px;padding:4px;font-size:16px;background:none}
+.ctn b{display:block}
+.ctn small{display:block;color:var(--mute);direction:ltr;text-align:end;font-size:13px}
+.pi [data-rprof]{cursor:pointer}
+.avb{padding:0;min-height:0;background:none;border-radius:50%;flex:none}
+.cbar .who{cursor:pointer;display:flex;align-items:center;gap:10px}
+</style>
+<style>
+.clip{position:fixed;inset:0;z-index:88;background:var(--bg);overflow-y:auto}
+.cwrap{max-width:620px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
+.cstage{position:relative;background:#120a1d;border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:62vh;width:100%;justify-self:center}
+.cstage video{width:100%;height:100%;object-fit:cover;display:block}
+#clipLive{transform:scaleX(-1)}
+#clipPlay{object-fit:contain;background:#000}
+.cstage .live{position:absolute;bottom:12px;inset-inline:12px;text-align:center;color:#fff;font-weight:700;background:#000a;border-radius:12px;padding:8px;font-size:17px}
+.crec{position:absolute;top:12px;inset-inline-start:12px;background:#e5383b;color:#fff;font-weight:700;border-radius:20px;padding:4px 14px;font-size:15px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.6}}
+.csigns{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.csigns span{background:var(--sun);color:var(--plum);font-weight:700;border-radius:20px;padding:4px 12px}
+#clipStart[aria-pressed=true]{background:#e5383b}
+.clip textarea{min-height:90px;font-size:19px;resize:vertical}
+.clipbtn{flex:none;width:46px;padding:0;display:grid;place-items:center;background:var(--coral);color:#fff}
+.clipwide{display:flex;align-items:center;justify-content:center;gap:8px}
+</style>
+<section class="clip hidden" id="clip" aria-label="ترجمة مقطع بالإشارة">
+  <div class="pbar"><div class="in"><h3>ترجمة مقطع بالإشارة</h3><button class="pback" type="button" id="clipClose">إغلاق ✕</button></div></div>
+  <div class="cwrap">
+    <div class="cstage">
+      <video id="clipLive" autoplay playsinline muted></video>
+      <video id="clipPlay" playsinline controls class="hidden"></video>
+      <div class="crec hidden" id="clipRec">● جارٍ التصوير <span id="clipT">0:00</span></div>
+      <div class="live" id="clipLiveTxt">جارٍ تشغيل الكاميرا…</div>
+    </div>
+    <div class="csigns" id="clipSigns" aria-live="polite"></div>
+    <div class="row"><button class="pri" type="button" id="clipStart" aria-pressed="false" style="flex:1">ابدأ التصوير</button><label class="filebtn sec" for="clipFile" style="flex:1;text-align:center">مقطع من الجهاز</label><input type="file" id="clipFile" accept="video/*" hidden></div>
+    <div class="pbox hidden" id="clipOut">
+      <label for="clipText">الترجمة، وتقدر تعدّلها قبل الإرسال</label>
+      <textarea id="clipText"></textarea>
+      <button class="sec hidden" type="button" id="clipReplay">↻ إعادة تشغيل المقطع</button>
+      <div class="row"><button class="sec" type="button" id="clipListen" style="flex:1">استمع للترجمة</button><button class="pri" type="button" id="clipSend" style="flex:1">إرسال</button></div>
+    </div>
+    <p class="lnote">يتعرّف التطبيق على الإشارات الأساسية الموجودة في قسم «لغة الإشارة». ضع يداً واحدة أمام الكاميرا في إضاءة جيدة، وثبّت كل إشارة لحظة.</p>
+  </div>
+</section>
+<section class="prof hidden" id="prof" aria-label="الملف الشخصي">
+  <div class="pbar"><div class="in"><h3>الملف الشخصي</h3><button class="pback" type="button" id="profBack">→ رجوع</button></div></div>
+  <div class="pwrap">
+    <div class="phead">
+      <div id="pAv"></div>
+      <label class="pphoto" for="pFile">تغيير الصورة</label><input type="file" id="pFile" accept="image/*" hidden>
+      <h2 id="pName"></h2>
+      <div class="pnum" id="pNum" dir="ltr"></div>
+      <span class="chip" id="pRole"></span>
+    </div>
+    <div class="pact">
+      <button type="button" id="pChat"><span style="background:var(--plum)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg></span>دردشة</button>
+      <button type="button" id="pCall"><span style="background:var(--coral)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></span>مكالمة فيديو</button>
+      <button type="button" id="pCopy"><span style="background:var(--ok)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg></span>نسخ الرقم</button>
+    </div>
+    <div class="pstats"><div><b id="pLast"></b><span>آخر تواصل</span></div><div><b id="pCalls"></b><span>المكالمات</span></div><div><b id="pMsgs"></b><span>الرسائل</span></div></div>
+    <form class="pbox" id="pEdit"><label for="pNameIn">تعديل الاسم</label><div class="row"><input id="pNameIn" autocomplete="off"><button class="pri">حفظ</button></div></form>
+    <div class="pbox">
+      <div class="row"><button class="sec" type="button" id="pRmPhoto" style="flex:1">إزالة الصورة</button><button class="danger" type="button" id="pDel" style="flex:1">حذف جهة الاتصال</button></div>
+      <div id="pDelConfirm" class="hidden" style="display:grid;gap:8px"><b>هل تريد حذف هذه الجهة من جهات الاتصال؟ سجل الرسائل يبقى محفوظاً.</b><div class="row"><button class="danger" type="button" id="pDelYes" style="flex:1;background:#e5383b;color:#fff">نعم، احذف</button><button class="sec" type="button" id="pDelNo" style="flex:1">إلغاء</button></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:var(--plum);color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;z-index:9;box-shadow:0 8px 24px #0005}
+</style>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('ishara.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('ishara.'+k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('hidden'),Math.max(2600,t.length*70))}
+
+/* ---------- الإشارات ---------- */
+const G=[
+ {k:'palm',e:'✋',n:'كف مفتوح',how:'افرد أصابعك الخمسة ووجّه باطن الكف للكاميرا',m:'السلام عليكم'},
+ {k:'up',e:'👍',n:'إبهام للأعلى',how:'اقبض يدك وارفع الإبهام للأعلى',m:'نعم، موافق'},
+ {k:'down',e:'👎',n:'إبهام للأسفل',how:'اقبض يدك ووجّه الإبهام للأسفل',m:'لا'},
+ {k:'fist',e:'✊',n:'قبضة',how:'اقبض أصابعك كلها والإبهام فوقها',m:'أحتاج مساعدة'},
+ {k:'point',e:'☝️',n:'السبابة',how:'ارفع السبابة وحدها',m:'لحظة من فضلك'},
+ {k:'peace',e:'✌️',n:'إصبعان',how:'ارفع السبابة والوسطى',m:'شكراً لك'},
+ {k:'ok',e:'👌',n:'تمام',how:'المس طرف الإبهام بطرف السبابة وافرد البقية',m:'فهمت'},
+ {k:'ily',e:'🤟',n:'أحبك',how:'افرد الإبهام والسبابة والخنصر',m:'أحبك'},
+ {k:'call',e:'🤙',n:'اتصال',how:'افرد الإبهام والخنصر فقط',m:'اتصل بي لاحقاً'}
+];
+const meanings=Object.assign(Object.fromEntries(G.map(g=>[g.k,g.m])),store.get('meanings',{}));
+const meaning=k=>meanings[k]||'';
+
+$('gs').innerHTML=G.map(g=>`<div class="g" id="g-${g.k}"><div class="e" aria-hidden="true">${g.e}</div><h3>${g.n}</h3><p>${g.how}</p><label for="gm-${g.k}">المعنى المُرسَل</label><input id="gm-${g.k}" value="${esc(meaning(g.k))}"></div>`).join('');
+G.forEach(g=>$('gm-'+g.k).addEventListener('change',e=>{meanings[g.k]=e.target.value.trim()||g.m;store.set('meanings',meanings);buildLex();toast('تم حفظ المعنى')}));
+
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function classify(l){
+  const w=l[0],s=dist(w,l[9]);
+  const ext=i=>dist(w,l[i])>dist(w,l[i-2])*1.12;
+  const [I,M,R,P]=[8,12,16,20].map(ext);
+  const T=dist(l[4],l[5])>s*.6&&dist(l[4],w)>dist(l[3],w);
+  if(dist(l[4],l[8])<s*.28&&M&&R&&P)return 'ok';
+  if(I&&M&&R&&P)return 'palm';
+  if(!I&&!M&&!R&&!P){
+    if(T){if(l[4].y<l[2].y-s*.25)return 'up';if(l[4].y>l[2].y+s*.25)return 'down';return null}
+    return 'fist';
+  }
+  if(I&&!M&&!R&&!P&&!T)return 'point';
+  if(I&&M&&!R&&!P)return 'peace';
+  if(I&&!M&&!R&&P&&T)return 'ily';
+  if(!I&&!M&&!R&&P&&T)return 'call';
+  return null;
+}
+
+const HV='0.4.1675469240';
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const Signs={hands:null,video:null,onSign:null,onLive:null,busy:false,last:null,n:0,sent:null,t:0,run:false,
+  async init(){
+    if(this.hands)return;
+    await loadScript(`https://cdn.jsdelivr.net/npm/@mediapipe/hands@${HV}/hands.js`);
+    this.hands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands@${HV}/${f}`});
+    this.hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.5});
+    this.hands.onResults(r=>this.res(r));
+  },
+  async start(video,onSign,onLive){
+    this.video=video;this.onSign=onSign;this.onLive=onLive;this.last=null;this.n=0;
+    await this.init();
+    if(!this.run){this.run=true;this.loop()}
+  },
+  stop(video){if(!video||this.video===video){this.run=false;this.video=null;G.forEach(g=>$('g-'+g.k).classList.remove('on'))}},
+  async loop(){
+    if(!this.run)return;
+    const v=this.video;
+    if(v&&v.readyState>=2&&!this.busy){this.busy=true;try{await this.hands.send({image:v})}catch(e){}this.busy=false}
+    requestAnimationFrame(()=>this.loop());
+  },
+  res(r){
+    if(!this.run)return;
+    const l=r.multiHandLandmarks&&r.multiHandLandmarks[0];
+    const g=l?classify(l):null;
+    G.forEach(x=>$('g-'+x.k).classList.toggle('on',x.k===g));
+    this.onLive&&this.onLive(g,!!l);
+    if(g===this.last)this.n++;else{this.last=g;this.n=1}
+    if(g&&this.n===7&&(g!==this.sent||Date.now()-this.t>2500)){this.sent=g;this.t=Date.now();this.onSign&&this.onSign(g)}
+  }
+};
+const liveText=(g,hand)=>g?`${G.find(x=>x.k===g).e}  ${meaning(g)}`:(hand?'لم تُعرف الإشارة، جرّب مرة أخرى':'ضع يدك أمام الكاميرا');
+
+/* ---------- قاموس الإشارات (نص ← إشارة) ---------- */
+const norm=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[،؛؟.!,?:"'()\-]/g,' ').toLowerCase().trim().replace(/\s+/g,' ');
+const SYN={palm:['السلام عليكم','مرحبا','اهلا','هلا','سلام'],up:['نعم','موافق','ايوه','ايه','صح','اكيد'],down:['لا','غلط'],fist:['مساعده','ساعدني','النجده'],point:['لحظه','انتظر','دقيقه'],peace:['شكرا','مشكور','يعطيك العافيه'],ok:['فهمت','تمام','طيب','حسنا'],ily:['احبك'],call:['اتصل','اتصل بي','كلمني']};
+const DB={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('ishara',1);r.onupgradeneeded=()=>r.result.createObjectStore('signs',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+  async tx(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('signs',mode);const r=fn(t.objectStore('signs'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})},
+  all(){return this.tx('readonly',s=>s.getAll())},add(o){return this.tx('readwrite',s=>s.add(o))},del(id){return this.tx('readwrite',s=>s.delete(id))}};
+let entries=[],lex=new Map(),letters=new Map();const urls=new Map();
+const urlOf=e=>{if(!urls.has(e.id))urls.set(e.id,URL.createObjectURL(e.blob));return urls.get(e.id)};
+function buildLex(){
+  lex=new Map();letters=new Map();
+  G.forEach(g=>{[meaning(g.k),...(SYN[g.k]||[])].forEach(w=>{const n=norm(w);if(n)lex.set(n,{g})})});
+  entries.forEach(e=>{if([...e.norm].length===1)letters.set(e.norm,e);lex.set(e.norm,{e})});
+}
+function lookup(w){
+  if(lex.has(w))return lex.get(w);
+  for(const p of ['وال','بال','فال','لل','ال','و','ب','ف']){if(w.startsWith(p)&&w.length-p.length>=2){const r=w.slice(p.length);if(lex.has(r))return lex.get(r);if(lex.has('ال'+r))return lex.get('ال'+r)}}
+  return null;
+}
+function translate(text){
+  const w=norm(text).split(' ').filter(Boolean),out=[];
+  for(let i=0;i<w.length;){
+    let hit=null,n;
+    for(n=Math.min(4,w.length-i);n>1;n--){const p=w.slice(i,i+n).join(' ');if(lex.has(p)){hit=lex.get(p);break}}
+    if(!hit){n=1;hit=lookup(w[i])}
+    const word=w.slice(i,i+n).join(' ');
+    out.push(hit?{...hit,word}:{spell:[...w[i]].map(c=>letters.get(c)||c),word});
+    i+=n;
+  }
+  return out;
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+class Player{
+  constructor(el,idle){this.el=el;this.q=[];this.busy=false;this.lastItems=[];this.idleTxt=idle;this.speed=1;el.onclick=()=>{if(!this.busy&&this.lastItems.length)this.play(this.lastItems,true)};this.idle()}
+  idle(){this.el.innerHTML=`<div class="idle">${this.idleTxt}</div>`}
+  play(items,replay){if(!items.length)return;if(!replay)this.lastItems=items;this.q.push(...items);if(this.q.length>60)this.q=this.q.slice(-60);if(!this.busy)this.next()}
+  async next(){const it=this.q.shift();if(!it){this.busy=false;return}this.busy=true;await this.show(it);this.next()}
+  frame(media,word,tag){this.el.innerHTML=media+(word?`<div class="word">${esc(word)}</div>`:'')+(tag?`<div class="q">${tag}</div>`:'')}
+  async media(e,word,ms,tag){
+    if(/^video/.test(e.blob.type)){
+      this.frame(`<video src="${urlOf(e)}" muted autoplay playsinline></video>`,word,tag);
+      const v=this.el.querySelector('video');
+      await Promise.race([new Promise(r=>v.onended=r),wait(5000)]);
+    }else{this.frame(`<img src="${urlOf(e)}" alt="${esc(word)}">`,word,tag);await wait(ms)}
+  }
+  async show(it){
+    const more=this.q.length>6?.6:1;
+    if(it.g){this.frame(`<div class="emo">${it.g.e}</div>`,it.word);await wait(1500*more);return}
+    if(it.e){await this.media(it.e,it.word,1700*more);return}
+    if(it.spell.some(x=>typeof x!=='string')){
+      for(const x of it.spell){if(typeof x==='string'){this.frame(`<div class="txt">${esc(x)}</div>`,it.word,'تهجئة');await wait(700*more)}else await this.media(x,it.word,950*more,'تهجئة')}
+    }else{this.frame(`<div class="txt">${esc(it.word)}</div>`,'','لا توجد إشارة لهذه الكلمة');await wait(1300*more)}
+  }
+}
+const spCall=new Player($('spCall'),'الكلام سيظهر هنا بالإشارة');
+const spTalk=new Player($('spTalk'),'كلام الشخص السامع سيظهر هنا بلغة الإشارة');
+const spTry=new Player($('spTry'),'اكتب نصاً واضغط «اعرض»');
+let hearMode=store.get('hear','both');
+
+/* ---------- الكلام ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function makeRec(onText){
+  if(!SR)return null;
+  const r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.want=false;
+  r.onresult=e=>{let fin='',mid='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else mid+=t}onText(mid.trim(),fin.trim())};
+  r.onerror=e=>{if(e.error==='not-allowed'){r.want=false;toast('لم يُسمح باستخدام الميكروفون')}};
+  r.onend=()=>{if(r.want)setTimeout(()=>{try{r.start()}catch{}},200)};
+  r.on=function(){this.want=true;try{this.start()}catch{}};
+  r.off=function(){this.want=false;try{this.stop()}catch{}};
+  return r;
+}
+function say(t){
+  if(!t||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;
+  const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+
+/* ---------- الدور ---------- */
+let role=store.get('role','deaf');
+function setRole(r){role=r;store.set('role',r);{const w=$('talkWrap');if(w){$('v-talk').classList.toggle('mode-deaf',r==='deaf');$('v-talk').classList.toggle('mode-hearing',r==='hearing');w.classList.toggle('mode-deaf',r==='deaf');w.classList.toggle('mode-hearing',r==='hearing');w.querySelector('.p-deaf').classList.toggle('me',r==='deaf');w.querySelector('.p-hear').classList.toggle('me',r==='hearing');document.querySelectorAll('.tswitch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tr===r))}}try{if(profPh)renderProfile()}catch{};$('roleDeaf').setAttribute('aria-pressed',r==='deaf');$('roleHear').setAttribute('aria-pressed',r==='hearing');$('hearBox').classList.toggle('hidden',r!=='hearing');if(r!=='deaf')$('spCall').classList.add('hidden')}
+document.querySelector('.tswitch').onclick=e=>{const b=e.target.closest('button');if(b)setRole(b.dataset.tr)};
+$('roleDeaf').onclick=()=>setRole('deaf');$('roleHear').onclick=()=>setRole('hearing');setRole(role);
+
+/* ---------- عبارات جاهزة ---------- */
+const PH=['مرحباً','شكراً','من فضلك','نعم','لا','أنا أصم، أرجو الكتابة','تكلّم ببطء من فضلك','لم أفهم، أعد من فضلك','انتظر لحظة','أحتاج مساعدة','كم السعر؟','أين دورة المياه؟','أنا بخير','مع السلامة'];
+$('quickTalk').innerHTML=PH.map(p=>`<button type="button">${p}</button>`).join('');
+function deafSaid(t,how){say(t);addHist(how||'الأصم',t);const e=$('saidBig');if(e)e.textContent=t}
+$('quickTalk').onclick=e=>{const b=e.target.closest('button');if(b)deafSaid(b.textContent)};
+$('quickCall').innerHTML=PH.map(p=>`<button type="button">${p}</button>`).join('');
+$('quickCall').onclick=e=>{const b=e.target.closest('button');if(b)sendChat(b.textContent)};
+
+/* ---------- التنقل ---------- */
+const views=['call','talk','signs'];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):(location.hash.startsWith('#call-')?'call':'call');
+  views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v!=='signs')stopPractice();
+  if(v!=='talk')stopTalkCam();
+}
+addEventListener('hashchange',route);
+
+function camErr(e){
+  const n=e&&e.name||'';
+  if(!window.isSecureContext&&location.protocol!=='file:')return 'الكاميرا تحتاج رابطاً آمناً يبدأ بـ https';
+  if(!navigator.mediaDevices)return 'هذا المتصفح لا يدعم الكاميرا، استخدم Chrome أو Edge';
+  if(n==='NotAllowedError'||n==='SecurityError')return 'الكاميرا ممنوعة في المتصفح. اضغط أيقونة الكاميرا في شريط العنوان واختر «سماح»، ثم حدّث الصفحة (F5)';
+  if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError')return 'الكاميرا مشغولة في برنامج أو تبويب آخر. أغلقه ثم جرّب مرة ثانية';
+  if(n==='NotFoundError'||n==='OverconstrainedError'||n==='DevicesNotFoundError')return 'لم يتم العثور على كاميرا في هذا الجهاز';
+  return 'تعذّر تشغيل الكاميرا'+(n?' ('+n+')':'');
+}
+/* ---------- المحادثة وجهاً لوجه ---------- */
+let fs=store.get('fs',36);
+function applyFs(){$('heard').style.fontSize=fs+'px'}
+applyFs();
+$('fsUp').onclick=()=>{fs=Math.min(72,fs+4);store.set('fs',fs);applyFs()};
+$('fsDown').onclick=()=>{fs=Math.max(20,fs-4);store.set('fs',fs);applyFs()};
+function addHist(who,t){const d=document.createElement('div');d.innerHTML=`<b>${esc(who)}:</b> ${esc(t)}`;$('talkHist').prepend(d)}
+let heardFinal='';
+const talkRec=makeRec((mid,fin)=>{
+  if(fin){heardFinal=fin;addHist('السامع',fin);spTalk.play(translate(fin))}
+  $('heard').textContent=mid||heardFinal||'…';
+});
+$('talkMic').onclick=()=>{
+  if(!talkRec){toast('التعرّف على الكلام يتطلب متصفح Chrome أو Edge');return}
+  const on=$('talkMic').getAttribute('aria-pressed')!=='true';
+  $('talkMic').setAttribute('aria-pressed',on);$('talkMic').textContent=on?'إيقاف الاستماع':'ابدأ الاستماع';
+  on?talkRec.on():talkRec.off();
+  if(on)$('heard').textContent='تكلّم الآن…';
+};
+$('speakForm').onsubmit=e=>{e.preventDefault();const t=$('speakIn').value.trim();if(!t)return;deafSaid(t);$('speakIn').value=''};
+
+let talkStream=null;
+async function startTalkCam(){
+  try{talkStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}catch(e){toast(camErr(e));return}
+  $('talkV').srcObject=talkStream;$('talkCamBox').classList.remove('hidden');$('talkCamBtn').textContent='إيقاف الكاميرا';
+  try{await Signs.start($('talkV'),g=>deafSaid(meaning(g),'إشارة'),(g,h)=>$('talkLive').textContent=liveText(g,h))}catch{$('talkLive').textContent='تعذّر تحميل نموذج الإشارات، تأكد من الإنترنت'}
+}
+function stopTalkCam(){if(!talkStream)return;Signs.stop($('talkV'));talkStream.getTracks().forEach(t=>t.stop());talkStream=null;$('talkCamBox').classList.add('hidden');$('talkCamBtn').textContent='ترجمة إشاراتي إلى صوت'}
+$('talkCamBtn').onclick=()=>talkStream?stopTalkCam():startTalkCam();
+
+/* ---------- التدريب ---------- */
+let pStream=null;
+async function startPractice(){
+  try{pStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}catch(e){toast(camErr(e));$('practiceLive').textContent=camErr(e);return}
+  $('practiceV').srcObject=pStream;$('practiceBtn').textContent='إيقاف الكاميرا';$('practiceLive').textContent='جارٍ تحميل نموذج الإشارات…';
+  try{await Signs.start($('practiceV'),null,(g,h)=>$('practiceLive').textContent=liveText(g,h))}catch{$('practiceLive').textContent='تعذّر تحميل نموذج الإشارات، تأكد من الإنترنت'}
+}
+function stopPractice(){if(!pStream)return;Signs.stop($('practiceV'));pStream.getTracks().forEach(t=>t.stop());pStream=null;$('practiceBtn').textContent='جرّب الإشارات بالكاميرا';$('practiceLive').textContent='اضغط «جرّب الإشارات بالكاميرا» لتشغيل الكاميرا'}
+$('practiceBtn').onclick=()=>pStream?stopPractice():startPractice();
+$('practiceV').style.transform='scaleX(-1)';
+
+/* ---------- مكالمة الفيديو ---------- */
+const PREFIX='ishara-tel-';
+let peer=null,conn=null,call=null,local=null,pendingCall=null,peerRole=null;
+let me=store.get('me',null); // {name, phone}
+let code=me?me.phone:'';
+let contacts=store.get('contacts',[]);
+
+function normPhone(s){
+  s=String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
+  if(s.startsWith('00'))s=s.slice(2);
+  if(/^05\d{8}$/.test(s))s='966'+s.slice(1);
+  else if(/^5\d{8}$/.test(s))s='966'+s;
+  return s.length>=8&&s.length<=15?s:'';
+}
+const showPhone=n=>n.startsWith('966')&&n.length===12?'0'+n.slice(3):'+'+n;
+const nameOf=n=>{const c=contacts.find(c=>c.phone===n);return c?c.name:''};
+const who=n=>nameOf(n)?`${nameOf(n)} (${showPhone(n)})`:showPhone(n);
+
+function showLobby(){
+  $('login').classList.toggle('hidden',!!me);document.body.classList.toggle('loggedout',!me);
+  $('regForm').classList.toggle('hidden',!!me);$('dialer').classList.toggle('hidden',!me);
+  if(me){$('myName').textContent='رقمك'+(me.name?' · '+me.name:'');$('myCode').textContent=showPhone(me.phone)}
+  renderContacts();renderRecents();missBadge();
+}
+let recents=store.get('recents',[]);
+const TYPES={out:'↗ صادرة',in:'↙ واردة',missed:'✕ فائتة'};
+let callCount=store.get('callCount',{});
+function colorOf(ph){return ['#ff6b4a','#2a1745','#2bb673','#3a7bd5','#c2448f','#8a5cf6'][[...ph].reduce((a,c)=>a+ +c,0)%6]}
+function avatar(ph,sz){
+  const c=(me&&ph===me.phone)?{name:me.name,photo:me.photo}:contacts.find(c=>c.phone===ph);
+  if(c&&typeof c.photo==='string'&&c.photo.startsWith('data:image/'))return `<img class="av" src="${esc(c.photo)}" alt="" style="width:${sz}px;height:${sz}px">`;
+  const ch=[...((c&&c.name)||'').replace(/^[+0-9]+/,'').trim()][0];
+  return `<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px;background:${colorOf(ph)}">${esc(ch||'#')}</span>`;
+}
+function logCall(phone,type){
+  callCount[phone]=(callCount[phone]||0)+1;store.set('callCount',callCount);
+  recents=recents.filter(r=>r.phone!==phone);recents.unshift({phone,type,at:Date.now()});
+  recents=recents.slice(0,30);store.set('recents',recents);renderRecents();missBadge();
+}
+function setLastType(phone,type){const r=recents.find(r=>r.phone===phone);if(r){r.type=type;store.set('recents',recents);renderRecents()}}
+function autoSave(phone,name){
+  name=(name||'').trim().slice(0,40);
+  const c=contacts.find(c=>c.phone===phone);
+  if(!c)contacts.push({name:name||showPhone(phone),phone});
+  else if(name&&c.name===showPhone(phone))c.name=name;
+  else return;
+  contacts.sort((a,b)=>a.name.localeCompare(b.name,'ar'));store.set('contacts',contacts);renderContacts();renderRecents();
+}
+function fmtTime(t){const d=new Date(t),now=new Date();const tm=d.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});return d.toDateString()===now.toDateString()?'اليوم '+tm:d.toLocaleDateString('ar-SA',{day:'numeric',month:'short'})+' '+tm}
+let onlyMissed=false;
+const AVC=['#ff6b4a','#2a1745','#2bb673','#3a7bd5','#c2448f','#8a5cf6'];
+const TI={out:['↗','#2bb673','صادرة'],in:['↙','#3a7bd5','واردة'],missed:['✕','#e5383b','فائتة']};
+const CHAT_SVG='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg>';
+const PHONE_SVG='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+function renderRecents(){
+  if($('recCount'))$('recCount').textContent=recents.length?recents.length+' مكالمة':'';
+  const list=recents.map((r,i)=>({r,i})).filter(x=>!onlyMissed||x.r.type==='missed');
+  $('recents').innerHTML=list.length?list.map(({r,i})=>{
+    const nm=nameOf(r.phone)||showPhone(r.phone),t=TI[r.type]||TI.out,ch=[...nm.replace(/^[+0-9]/,'')][0]||'#';
+    const col=AVC[[...r.phone].reduce((a,c)=>a+ +c,0)%AVC.length];
+    const d=new Date(r.at),today=d.toDateString()===new Date().toDateString();
+    return `<div class="pi"><button type="button" class="avb" data-rprof="${i}" aria-label="الملف الشخصي">${avatar(r.phone,44)}</button><div class="tx" data-rprof="${i}"><b class="${r.type==='missed'?'miss':''}">${esc(nm)}</b><span><i style="color:${t[1]}">${t[0]}</i>${t[2]}${nameOf(r.phone)?' · '+esc(showPhone(r.phone)):''}</span></div><time>${today?'اليوم':esc(d.toLocaleDateString('ar-SA',{day:'numeric',month:'short'}))}<br>${esc(d.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'}))}</time><button class="pcall" type="button" data-rchat="${i}" style="background:var(--plum)" aria-label="دردشة مع ${esc(nm)}">${CHAT_SVG}</button><button class="pcall" type="button" data-rcall="${i}" aria-label="اتصال بـ ${esc(nm)}">${PHONE_SVG}</button></div>`;
+  }).join(''):`<div class="pempty">${onlyMissed?'لا توجد مكالمات فائتة':'لا توجد مكالمات بعد.<br>المكالمات التي تجريها أو تستقبلها تظهر هنا.'}</div>`;
+}
+function missBadge(){const seen=store.get('seenAt',0),n=recents.filter(r=>r.type==='missed'&&r.at>seen).length;$('missBadge').textContent=n?String(n):''}
+function showRec(on){
+  $('recentsBox').classList.toggle('open',on);$('recBtn').setAttribute('aria-expanded',on);
+  document.body.style.overflow=on?'hidden':'';
+  if(on){store.set('seenAt',Date.now());missBadge();renderRecents();window.scrollTo(0,0)}
+}
+let recPushed=false;
+function setRec(on){
+  if(on){if(location.hash!=='#calls'){recPushed=true;location.hash='calls'}else showRec(true)}
+  else if(location.hash==='#calls'){if(recPushed){recPushed=false;history.back()}else location.hash='call'}
+  else showRec(false);
+}
+addEventListener('hashchange',()=>showRec(location.hash==='#calls'));
+$('recBtn').onclick=()=>setRec(true);
+$('pClose').onclick=()=>setRec(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('recentsBox').classList.contains('open'))setRec(false);else if(document.body.classList.contains('chatmode'))closeChat()}});
+$('fAll').onclick=()=>{onlyMissed=false;$('fAll').setAttribute('aria-pressed',true);$('fMiss').setAttribute('aria-pressed',false);renderRecents()};
+$('fMiss').onclick=()=>{onlyMissed=true;$('fAll').setAttribute('aria-pressed',false);$('fMiss').setAttribute('aria-pressed',true);renderRecents()};
+$('recents').onclick=e=>{
+  const p=e.target.closest('[data-rprof]');if(p&&!e.target.closest('button.pcall')){openProfile(recents[+p.dataset.rprof].phone);return}
+  const c=e.target.closest('[data-rchat]');if(c){const ph=recents[+c.dataset.rchat].phone;showRec(false);recPushed=false;location.replace('#call');openChat(ph);return}
+  const b=e.target.closest('[data-rcall]');if(b){setRec(false);$('peerCode').value=showPhone(recents[+b.dataset.rcall].phone);startCall()}};
+let unreadMap=store.get('unreadMap',{});
+function renderContacts(){
+  $('contactsTitle').classList.toggle('hidden',!contacts.length);
+  $('contacts').innerHTML=contacts.map((c,i)=>`<div class="ct"><button type="button" class="ctn" data-prof="${i}" aria-label="الملف الشخصي لـ ${esc(c.name)}">${avatar(c.phone,40)}<span><b>${esc(c.name)}</b><small>${esc(showPhone(c.phone))}</small></span></button><button class="ch" type="button" data-chat="${i}">دردشة${unreadMap[c.phone]?' ('+unreadMap[c.phone]+')':''}</button><button class="go" type="button" data-call="${i}">اتصال</button></div>`).join('');
+}
+$('contacts').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.call){$('peerCode').value=showPhone(contacts[+b.dataset.call].phone);startCall()}
+  if(b.dataset.chat)openChat(contacts[+b.dataset.chat].phone);
+  if(b.dataset.prof)openProfile(contacts[+b.dataset.prof].phone);
+  if(b.dataset.rm){contacts.splice(+b.dataset.rm,1);store.set('contacts',contacts);renderContacts()}
+};
+$('addContactBtn').onclick=()=>{$('contactForm').classList.remove('hidden');$('addContactBtn').classList.add('hidden');$('cName').focus()};
+$('cCancel').onclick=()=>{$('contactForm').classList.add('hidden');$('addContactBtn').classList.remove('hidden')};
+$('contactForm').onsubmit=e=>{
+  e.preventDefault();const name=$('cName').value.trim(),phone=normPhone($('cPhone').value);
+  if(!name||!phone){toast('اكتب الاسم ورقم جوال صحيح');return}
+  const i=contacts.findIndex(c=>c.phone===phone);if(i>=0)contacts[i].name=name;else contacts.push({name,phone});
+  contacts.sort((a,b)=>a.name.localeCompare(b.name,'ar'));store.set('contacts',contacts);
+  $('cName').value='';$('cPhone').value='';$('cCancel').click();renderContacts();toast('تم حفظ '+name);
+};
+$('regForm').onsubmit=e=>{
+  e.preventDefault();const phone=normPhone($('regPhone').value);
+  if(!phone){toast('اكتب رقم جوال صحيح');return}
+  me={name:$('regName').value.trim(),phone};store.set('me',me);code=phone;showLobby();
+  try{peer&&peer.destroy()}catch{}peer=null;initPeer();
+};
+$('logoutBtn').onclick=()=>$('changePhone').click();
+$('changePhone').onclick=()=>{
+  try{peer&&peer.destroy()}catch{}peer=null;
+  $('lName').value=me?me.name||'':'';$('lPhone').value=me?showPhone(me.phone):'';$('regName').value=$('lName').value;$('regPhone').value=$('lPhone').value;
+  if(me)store.set('meOld',me);me=null;store.set('me',null);showLobby();window.scrollTo(0,0);
+};
+let lRole=store.get('role','deaf');
+function paintLRoles(){document.querySelectorAll('.lroles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===lRole))}
+paintLRoles();
+document.querySelector('.lroles').onclick=e=>{const b=e.target.closest('button');if(b){lRole=b.dataset.r;paintLRoles()}};
+$('loginForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('lName').value.trim().slice(0,40),phone=normPhone($('lPhone').value);
+  if(!name){toast('اكتب اسمك');$('lName').focus();return}
+  if(!phone){toast('اكتب رقم جوال صحيح');$('lPhone').focus();return}
+  const old=store.get('meOld',null);
+  me={name,phone};if(old&&old.phone===phone&&old.photo)me.photo=old.photo;
+  store.set('me',me);code=phone;setRole(lRole);
+  if(location.hash!=='#call')location.replace('#call');
+  showLobby();meIcon();try{peer&&peer.destroy()}catch{}peer=null;initPeer();
+  toast('أهلاً '+name);
+};
+
+function net(t){$('netStatus').textContent=t}
+let chatWith=null,chatPushed=false,lastChat=null;
+function msgDom(cls,text,tag,at){
+  const d=document.createElement('div');d.className='m '+cls;
+  d.innerHTML=(tag?`<small>${esc(tag)}</small>`:'')+esc(text)+(at?`<small style="text-align:end;margin-top:2px">${esc(new Date(at).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'}))}</small>`:'');
+  $('msgs').appendChild(d);$('msgs').scrollTop=1e9;
+}
+function renderThread(ph){
+  $('msgs').innerHTML='';
+  const th=store.get('th.'+ph,[]);
+  if(!th.length)msgDom('sys','لا توجد رسائل بعد. اكتب أول رسالة.');
+  th.forEach(m=>msgDom(m.c,m.t,m.g,m.at));
+}
+function addMsg(cls,text,tag){
+  const b=document.body,ph=cls==='sys'?null:(conn?conn.peer.replace(PREFIX,''):chatWith);
+  const at=Date.now();
+  if(ph){const th=store.get('th.'+ph,[]);th.push({c:cls,t:text,g:tag||'',at});store.set('th.'+ph,th.slice(-300))}
+  const visible=cls==='sys'||b.classList.contains('incall')||(chatWith&&ph===chatWith);
+  if(!visible){
+    if(ph&&cls==='them'){unreadMap[ph]=(unreadMap[ph]||0)+1;store.set('unreadMap',unreadMap);renderContacts();autoSave(ph,'');toast('رسالة من '+(nameOf(ph)||showPhone(ph))+': '+text.slice(0,50))}
+    return;
+  }
+  msgDom(cls,text,tag,ph?at:0);
+  if(cls==='them'&&b.classList.contains('incall')&&!b.classList.contains('chatopen'))$('unread').textContent=(+$('unread').textContent||0)+1;
+}
+function openChat(ph){
+  if(!me){toast('سجّل رقمك أولاً');return}
+  if(!ph){toast('اكتب رقم جوال صحيح');return}
+  if(ph===code){toast('هذا رقمك أنت');return}
+  chatWith=ph;lastChat=ph;autoSave(ph,'');$('cAv').innerHTML=avatar(ph,40);unreadMap[ph]=0;store.set('unreadMap',unreadMap);renderContacts();
+  $('cName2').textContent=nameOf(ph)||showPhone(ph);$('cPhone2').textContent=nameOf(ph)?showPhone(ph):'';
+  renderThread(ph);
+  document.body.classList.add('chatmode');
+  if(location.hash!=='#chat'){chatPushed=true;location.hash='chat'}
+  if(conn&&conn.open&&conn.peer===PREFIX+ph){$('peerInfo').textContent='متصل';}
+  else if(!peer||!peer.open){$('peerInfo').textContent='التطبيق غير متصل بالخادم';}
+  else{$('peerInfo').textContent='جارٍ الاتصال…';bindConn(peer.connect(PREFIX+ph,{reliable:true}))}
+  setTimeout(()=>$('msgIn').focus(),50);
+}
+function closeChatUI(){document.body.classList.remove('chatmode');chatWith=null}
+function closeChat(){lastChat=null;if(location.hash==='#chat'){if(chatPushed){chatPushed=false;history.back()}else location.hash='call'}closeChatUI()}
+addEventListener('hashchange',()=>{if(location.hash!=='#chat'&&document.body.classList.contains('chatmode'))closeChatUI();else if(location.hash==='#chat'&&!document.body.classList.contains('chatmode')&&lastChat)openChat(lastChat)});
+$('cBack').onclick=closeChat;
+$('cVid').onclick=()=>{const ph=chatWith;closeChat();$('peerCode').value=showPhone(ph);startCall()};
+$('chatBtn').onclick=()=>openChat(normPhone($('peerCode').value));
+function setChat(on){document.body.classList.toggle('chatopen',on);$('bChat').setAttribute('aria-pressed',on);if(on){$('unread').textContent='';$('msgs').scrollTop=1e9;$('msgIn').focus()}}
+$('bChat').onclick=()=>setChat(!document.body.classList.contains('chatopen'));
+$('bFull').onclick=()=>{
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  else document.documentElement.requestFullscreen().catch(()=>toast('ملء الشاشة غير متاح هنا'));
+};
+document.addEventListener('fullscreenchange',()=>$('bFull').setAttribute('aria-pressed',!!document.fullscreenElement));
+let embedded=false;try{embedded=window.top!==window.self}catch{embedded=true}
+let openT;
+function netHelp(msg){
+  $('netStatus').innerHTML=esc(msg)+'<br><button class="sec" id="retryNet" style="margin-top:8px">إعادة المحاولة</button>';
+  $('retryNet').onclick=()=>{try{peer&&peer.destroy()}catch{}peer=null;initPeer()};
+}
+async function loadPeerLib(){
+  if(typeof Peer!=='undefined')return true;
+  for(const u of['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js']){
+    try{await loadScript(u);if(typeof Peer!=='undefined')return true}catch{}
+  }
+  return false;
+}
+async function initPeer(){
+  if(!me)return;
+  if(embedded){netHelp('أنت تفتح التطبيق داخل نافذة معاينة تمنع المكالمات والكاميرا. نزّل الملف وافتحه مباشرة في متصفح Chrome أو Edge.')}
+  else net('جارٍ الاتصال بالخادم…');
+  if(!navigator.onLine){netHelp('لا يوجد اتصال بالإنترنت');return}
+  if(!await loadPeerLib()){netHelp('تعذّر تحميل مكتبة الاتصال. تأكد من الإنترنت، أو أن الشبكة لا تحجب المواقع الخارجية.');return}
+  if(!window.RTCPeerConnection){netHelp('هذا المتصفح لا يدعم مكالمات الفيديو. استخدم Chrome أو Edge.');return}
+  clearTimeout(openT);
+  openT=setTimeout(()=>{if(!peer||!peer.open)netHelp(embedded?'المعاينة تمنع الاتصال. نزّل الملف وافتحه في Chrome أو Edge مباشرة.':'الخادم لا يستجيب. قد تكون الشبكة تحجبه (بعض شبكات العمل أو الـVPN)، جرّب شبكة أخرى أو بيانات الجوال ثم أعد المحاولة.')},12000);
+  peer=new Peer(PREFIX+code,{debug:0,host:'0.peerjs.com',port:443,path:'/',secure:true,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]}});
+  peer.on('open',()=>{clearTimeout(openT);net('جاهز لاستقبال المكالمات على رقمك');
+    if(location.protocol.startsWith('http'))$('linkRow').classList.remove('hidden');
+    const m=location.hash.match(/^#call-(\d{8,15})$/);if(m&&m[1]!==code){$('peerCode').value=showPhone(m[1]);net('اضغط «اتصال» للاتصال بـ '+showPhone(m[1]))}
+  });
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'){clearTimeout(openT);netHelp('رقمك مفتوح الآن في نافذة أو جهاز آخر. أغلق التطبيق هناك ثم أعد المحاولة.');return}
+    if(e.type==='peer-unavailable'){if(chatWith)$('peerInfo').textContent='غير متصل الآن · لازم يفتح التطبيق حتى تصله الرسائل';net('صاحب هذا الرقم غير متصل الآن، أو لم يسجّل في التطبيق بعد');addMsg('sys','الطرف الآخر غير متصل');return}
+    if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){net('انقطع الاتصال بالخادم، جارٍ إعادة المحاولة…');setTimeout(()=>{try{peer.reconnect()}catch{}},3000);return}
+    if(e.type==='browser-incompatible'){netHelp('هذا المتصفح لا يدعم المكالمات. استخدم Chrome أو Edge.');return}
+    netHelp('تعذّر الاتصال ('+e.type+')');
+  });
+  peer.on('disconnected',()=>{net('انقطع الاتصال بالخادم، جارٍ إعادة المحاولة…');setTimeout(()=>{try{peer.reconnect()}catch{}},2000)});
+  peer.on('connection',c=>bindConn(c));
+  peer.on('call',c=>{pendingCall=c;{const n=c.peer.replace(PREFIX,'');logCall(n,'missed');autoSave(n,'')}$('incomingFrom').textContent='من '+who(c.peer.replace(PREFIX,''));$('incoming').classList.remove('hidden');if(location.hash!=='#call')location.hash='call'});
+}
+async function getMedia(){
+  if(local)return local;
+  try{local=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true})}
+  catch{try{local=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}catch(e){toast(camErr(e));throw new Error('media')}}
+  $('localV').srcObject=local;return local;
+}
+async function startCall(){
+  const c=normPhone($('peerCode').value);
+  if(!c){toast('اكتب رقم جوال صحيح');return}
+  if(c===code){toast('هذا رقمك أنت');return}
+  logCall(c,'out');autoSave(c,'');
+  if(!peer||!peer.open){toast('انتظر حتى يتصل التطبيق بالخادم');return}
+  try{await getMedia()}catch{return}
+  net('جارٍ الاتصال…');
+  bindConn(peer.connect(PREFIX+c,{reliable:true}));
+  bindCall(peer.call(PREFIX+c,local));
+}
+$('callBtn').onclick=startCall;
+$('peerCode').addEventListener('keydown',e=>{if(e.key==='Enter')startCall()});
+$('accept').onclick=async()=>{$('incoming').classList.add('hidden');const c=pendingCall;pendingCall=null;if(!c)return;setLastType(c.peer.replace(PREFIX,''),'in');try{await getMedia()}catch{c.close();return}c.answer(local);bindCall(c)};
+$('decline').onclick=()=>{$('incoming').classList.add('hidden');if(pendingCall)pendingCall.close();pendingCall=null};
+
+function bindCall(c){
+  call=c;
+  c.on('stream',s=>{$('remoteV').srcObject=s;inCall(true)});
+  c.on('close',()=>hangup(false));
+  c.on('error',()=>hangup(false));
+}
+function bindConn(c){
+  conn=c;
+  c.on('open',()=>{c.send({t:'hello',role,name:me?me.name:'',photo:me&&me.photo&&me.photo.length<80000?me.photo:''});$('peerInfo').textContent='متصل';if(!chatWith)addMsg('sys','تم الاتصال')});
+  c.on('data',onData);
+  c.on('close',()=>{$('peerInfo').textContent='غير متصل'});
+}
+function send(o){if(conn&&conn.open)conn.send(o)}
+function sendChat(t){t=t.trim();if(!t)return;if(!conn||!conn.open){toast('الشخص غير متصل الآن، لازم يكون فاتح التطبيق');return}send({t:'chat',text:t});addMsg('me',t)}
+$('sendForm').onsubmit=e=>{e.preventDefault();sendChat($('msgIn').value);$('msgIn').value=''};
+
+let capT,popT;
+function showCap(t){const e=$('capText');e.textContent=t;e.classList.toggle('hidden',!t);clearTimeout(capT);capT=setTimeout(()=>e.classList.add('hidden'),6000)}
+function onData(m){
+  if(!m||typeof m!=='object')return;
+  const text=typeof m.text==='string'?m.text.slice(0,500):'';
+  if(m.t==='hello'){peerRole=m.role;if(typeof m.name==='string')autoSave(conn.peer.replace(PREFIX,''),m.name);{const pc=contacts.find(c=>c.phone===conn.peer.replace(PREFIX,''));if(pc){let ch=false;if((m.role==='deaf'||m.role==='hearing')&&pc.role!==m.role){pc.role=m.role;ch=true}if(typeof m.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(m.photo)&&m.photo.length<80000&&(!pc.photo||pc.photoFrom==='peer')&&pc.photo!==m.photo){pc.photo=m.photo;pc.photoFrom='peer';ch=true}if(ch){store.set('contacts',contacts);renderContacts();renderRecents()}}}const nm=nameOf(conn.peer.replace(PREFIX,''))||(typeof m.name==='string'?m.name.slice(0,40):'');$('peerInfo').textContent=(nm?nm+' · ':'')+(m.role==='hearing'?'شخص سامع':'شخص أصم');return}
+  const asText=role!=='hearing'||hearMode!=='voice',asVoice=role==='hearing'&&hearMode!=='text';
+  if(m.t==='chat'){addMsg('them',asText?text:'🔊 رسالة صوتية: '+text,m.kind==='clip'?'مقطع إشارة':'');if(asVoice)say(text);toSigns(text);return}
+  if(m.t==='cap'){showCap(text);if(m.final&&text){addMsg('them',text,'كلام مترجم');toSigns(text)}return}
+  if(m.t==='sign'){
+    const g=G.find(x=>x.k===m.g);
+    if(asText){$('signPop').textContent=(g?g.e+'  ':'')+text;$('signPop').classList.remove('hidden');
+      clearTimeout(popT);popT=setTimeout(()=>$('signPop').classList.add('hidden'),4000)}
+    addMsg('them',asText?text:'🔊 '+text,'إشارة');if(asVoice)say(text);
+  }
+}
+
+/* ترجمة كلامي لنص */
+let capFinal='';
+const callRec=makeRec((mid,fin)=>{
+  if(fin){send({t:'cap',text:fin,final:true});addMsg('me',fin,'كلامي المترجم')}
+  else if(mid)send({t:'cap',text:mid,final:false});
+});
+function setCap(on){
+  if(on&&!callRec){toast('ترجمة الكلام تتطلب متصفح Chrome أو Edge');on=false}
+  $('bCap').setAttribute('aria-pressed',on);
+  if(callRec)on?callRec.on():callRec.off();
+}
+$('bCap').onclick=()=>setCap($('bCap').getAttribute('aria-pressed')!=='true');
+
+/* ترجمة إشاراتي */
+let myT;
+async function setSign(on){
+  $('bSign').setAttribute('aria-pressed',on);
+  if(!on){Signs.stop($('localV'));$('mySign').classList.add('hidden');return}
+  $('mySign').textContent='جارٍ تحميل نموذج الإشارات…';$('mySign').classList.remove('hidden');
+  try{
+    await Signs.start($('localV'),g=>{const t=meaning(g);send({t:'sign',g,text:t});addMsg('me',t,'إشارتي');$('mySign').textContent='أُرسلت: '+t;clearTimeout(myT);myT=setTimeout(()=>$('mySign').textContent='ضع يدك أمام الكاميرا',2500)},
+      (g,h)=>{if(Date.now()-Signs.t>2500)$('mySign').textContent=liveText(g,h)});
+  }catch{$('mySign').textContent='تعذّر تحميل نموذج الإشارات'}
+}
+$('bSign').onclick=()=>setSign($('bSign').getAttribute('aria-pressed')!=='true');
+
+$('bMic').onclick=()=>{const t=local&&local.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$('bMic').setAttribute('aria-pressed',t.enabled)};
+$('bCam').onclick=()=>{const t=local&&local.getVideoTracks()[0];if(!t)return;t.enabled=!t.enabled;$('bCam').setAttribute('aria-pressed',t.enabled)};
+$('bEnd').onclick=()=>hangup(true);
+
+function inCall(on){
+  $('lobby').classList.toggle('hidden',on);$('bar').classList.toggle('hidden',!on);
+  if(on){closeChatUI();if(location.hash==='#chat')location.replace('#call');if(conn)renderThread(conn.peer.replace(PREFIX,''))}
+  document.body.classList.toggle('incall',on);
+  if(!on){setChat(false);$('unread').textContent='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+  if(on){
+    net('في مكالمة');
+    if(role==='deaf'){setSign(true);setCap(false)}else{setCap(true);setSign(false)}
+  }
+}
+function hangup(user){
+  if(call){const c=call;call=null;try{c.close()}catch{}}
+  if(conn&&user){try{conn.close()}catch{}}
+  setCap(false);setSign(false);
+  if(local){local.getTracks().forEach(t=>t.stop());local=null}
+  $('remoteV').srcObject=null;$('localV').srcObject=null;
+  inCall(false);net('انتهت المكالمة · جاهز لاستقبال المكالمات');addMsg('sys','انتهت المكالمة');
+}
+
+/* ---------- الملف الشخصي ---------- */
+let profPh=null,profPushed=false;
+function openProfile(ph){profPh=ph;if(!(me&&ph===me.phone))autoSave(ph,'');if(location.hash!=='#profile'){profPushed=true;location.hash='profile'}else showProf(true)}
+function showProf(on){$('prof').classList.toggle('hidden',!on);if(on){renderProfile();$('prof').scrollTop=0}}
+addEventListener('hashchange',()=>showProf(location.hash==='#profile'&&!!profPh));
+function closeProf(){if(location.hash==='#profile'){if(profPushed){profPushed=false;history.back()}else location.hash='call'}showProf(false)}
+$('profBack').onclick=closeProf;
+const isMe=()=>!!me&&profPh===me.phone;
+const pc=()=>isMe()?me:contacts.find(c=>c.phone===profPh);
+function renderProfile(){
+  const ph=profPh;if(!ph)return;const m=isMe(),c=pc()||{name:showPhone(ph),phone:ph};
+  $('prof').querySelector('h3').textContent=m?'ملفي الشخصي':'الملف الشخصي';
+  $('pChat').classList.toggle('hidden',m);$('pCall').classList.toggle('hidden',m);
+  document.querySelector('.pact').style.gridTemplateColumns=m?'minmax(0,1fr)':'';
+  $('pDel').textContent=m?'تسجيل الخروج':'حذف جهة الاتصال';
+  const lb=document.querySelectorAll('.pstats span');lb[1].textContent=m?'كل المكالمات':'المكالمات';lb[2].textContent=m?'جهات الاتصال':'الرسائل';
+  if(m){
+    $('pAv').innerHTML=avatar(ph,120);$('pName').textContent=me.name||'بدون اسم';$('pNum').textContent=showPhone(ph);
+    $('pRole').textContent=role==='hearing'?'شخص سامع':'شخص أصم / أبكم';
+    const last=recents.length?recents[0].at:0;
+    $('pLast').textContent=last?fmtTime(last):'—';$('pCalls').textContent=String(Object.values(callCount).reduce((a,b)=>a+b,0));$('pMsgs').textContent=String(contacts.length);
+    $('pNameIn').value=me.name||'';$('pRmPhoto').classList.toggle('hidden',!me.photo);$('pDelConfirm').classList.add('hidden');
+    return;
+  }
+  $('pAv').innerHTML=avatar(ph,120);$('pName').textContent=c.name;$('pNum').textContent=showPhone(ph);
+  $('pRole').textContent=c.role==='deaf'?'شخص أصم / أبكم':c.role==='hearing'?'شخص سامع':'لم يُحدَّد بعد';
+  const r=recents.find(r=>r.phone===ph),th=store.get('th.'+ph,[]);
+  const last=Math.max(r?r.at:0,th.length?th[th.length-1].at:0);
+  $('pLast').textContent=last?fmtTime(last):'—';$('pCalls').textContent=String(callCount[ph]||0);$('pMsgs').textContent=String(th.length);
+  $('pNameIn').value=c.name;$('pRmPhoto').classList.toggle('hidden',!c.photo);$('pDelConfirm').classList.add('hidden');
+}
+function refreshAll(){contacts.sort((a,b)=>a.name.localeCompare(b.name,'ar'));store.set('contacts',contacts);renderContacts();renderRecents();renderProfile()}
+$('pEdit').onsubmit=e=>{e.preventDefault();const c=pc(),n=$('pNameIn').value.trim().slice(0,40);if(!c||!n)return;c.name=n;if(isMe()){store.set('me',me);showLobby();renderProfile()}else refreshAll();toast('تم حفظ الاسم')};
+$('pFile').onchange=async()=>{
+  const f=$('pFile').files[0];$('pFile').value='';if(!f)return;
+  try{
+    const img=await createImageBitmap(f),S=200,cv=document.createElement('canvas');cv.width=cv.height=S;
+    const k=Math.max(S/img.width,S/img.height),w=img.width*k,h=img.height*k;
+    cv.getContext('2d').drawImage(img,(S-w)/2,(S-h)/2,w,h);
+    const c=pc();if(!c)return;c.photo=cv.toDataURL('image/jpeg',.8);delete c.photoFrom;if(isMe()){store.set('me',me);meIcon()}refreshAll();toast('تم تغيير الصورة');
+  }catch{toast('تعذّر قراءة الصورة')}
+};
+$('pRmPhoto').onclick=()=>{const c=pc();if(c){delete c.photo;delete c.photoFrom;if(isMe()){store.set('me',me);meIcon()}refreshAll()}};
+$('pDel').onclick=()=>{if(isMe()){closeProf();location.replace('#call');$('changePhone').click();return}$('pDelConfirm').classList.remove('hidden')};
+$('pDelNo').onclick=()=>$('pDelConfirm').classList.add('hidden');
+$('pDelYes').onclick=()=>{contacts=contacts.filter(c=>c.phone!==profPh);store.set('contacts',contacts);renderContacts();renderRecents();toast('تم الحذف');closeProf()};
+$('pChat').onclick=()=>openChat(profPh);
+$('pCall').onclick=()=>{const ph=profPh;showProf(false);location.replace('#call');$('peerCode').value=showPhone(ph);startCall()};
+$('pCopy').onclick=()=>navigator.clipboard.writeText(showPhone(profPh)).then(()=>toast('تم نسخ الرقم'),()=>toast(showPhone(profPh)));
+$('cWho').onclick=()=>{if(chatWith)openProfile(chatWith)};
+$('cWho').onkeydown=e=>{if(e.key==='Enter'&&chatWith)openProfile(chatWith)};
+
+function meIcon(){const b=$('meBtn');const old=b.querySelector('img');if(old)old.remove();b.querySelector('svg').style.display='';if(me&&me.photo&&me.photo.startsWith('data:image/')){const i=new Image();i.className='mebtn-img';i.alt='';i.src=me.photo;b.querySelector('svg').style.display='none';b.appendChild(i)}}
+$('meBtn').onclick=()=>{if(!me){location.hash='call';toast('سجّل اسمك ورقمك أولاً');return}openProfile(me.phone)};
+/* ---------- ترجمة مقطع بالإشارة ---------- */
+const Clip={mode:null,stream:null,rec:null,chunks:[],signs:[],timer:null,url:null,t0:0,shownAt:0,
+  async open(mode){
+    this.mode=mode;$('clipSend').textContent=mode==='chat'?'إرسال':'انطقها بصوت';
+    $('clip').classList.remove('hidden');this.reset();
+    try{this.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('clipLive').srcObject=this.stream;this.tip('اضغط «ابدأ التصوير» واعمل الإشارات أمام الكاميرا')}
+    catch(e){this.tip(camErr(e)+'. أو اختر «مقطع من الجهاز»')}
+  },
+  tip(t){$('clipLiveTxt').textContent=t},
+  reset(){
+    this.signs=[];this.chunks=[];this.paint();$('clipOut').classList.add('hidden');$('clipText').value='';
+    $('clipPlay').classList.add('hidden');$('clipPlay').removeAttribute('src');$('clipLive').classList.remove('hidden');
+    $('clipStart').textContent='ابدأ التصوير';$('clipStart').setAttribute('aria-pressed','false');$('clipRec').classList.add('hidden');$('clipReplay').classList.add('hidden');
+    if(this.url){URL.revokeObjectURL(this.url);this.url=null}
+  },
+  paint(){$('clipSigns').innerHTML=this.signs.map(t=>`<span>${esc(t)}</span>`).join('')},
+  collect(g){const t=meaning(g);if(!t)return;if(!this.signs.includes(t)){this.signs.push(t);this.paint()}this.tip('✓ '+t);this.shownAt=Date.now()},
+  live(g,h){if(Date.now()-this.shownAt>1400)this.tip(liveText(g,h))},
+  async start(){
+    if(!this.stream){toast('الكاميرا غير متاحة، اختر مقطعاً من الجهاز');return}
+    this.reset();this.tip('جارٍ تحميل نموذج الإشارات…');
+    try{this.rec=new MediaRecorder(this.stream);this.rec.ondataavailable=e=>{if(e.data.size)this.chunks.push(e.data)};this.rec.start()}catch{this.rec=null}
+    $('clipStart').textContent='إيقاف التصوير';$('clipStart').setAttribute('aria-pressed','true');$('clipRec').classList.remove('hidden');
+    this.t0=Date.now();this.timer=setInterval(()=>{const s=Math.floor((Date.now()-this.t0)/1000);$('clipT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=120)this.stop()},500);
+    try{await Signs.start($('clipLive'),g=>this.collect(g),(g,h)=>this.live(g,h))}catch{this.tip('تعذّر تحميل نموذج الإشارات، تأكد من الإنترنت')}
+  },
+  stop(){
+    Signs.stop($('clipLive'));clearInterval(this.timer);$('clipRec').classList.add('hidden');
+    $('clipStart').textContent='صوّر من جديد';$('clipStart').setAttribute('aria-pressed','false');
+    if(this.rec&&this.rec.state!=='inactive'){this.rec.onstop=()=>{if(!this.chunks.length)return;this.url=URL.createObjectURL(new Blob(this.chunks,{type:this.rec.mimeType||'video/webm'}));$('clipPlay').src=this.url;$('clipPlay').classList.remove('hidden');$('clipLive').classList.add('hidden');$('clipReplay').classList.remove('hidden')};this.rec.stop()}
+    this.done();
+  },
+  async fromFile(f){
+    if(!f)return;if(this.rec&&this.rec.state!=='inactive')this.stop();
+    if(f.type&&!f.type.startsWith('video/')){this.tip('هذا الملف ليس مقطع فيديو');return}
+    this.reset();this.url=URL.createObjectURL(f);const v=$('clipPlay');
+    v.muted=true;v.playsInline=true;v.src=this.url;v.classList.remove('hidden');$('clipLive').classList.add('hidden');
+    let bad=false;
+    v.onerror=()=>{bad=true;Signs.stop(v);this.tip('صيغة هذا المقطع غير مدعومة في المتصفح ('+(f.name.split('.').pop()||'?').toUpperCase()+'). جرّب مقطعاً بصيغة MP4، أو صوّر من التطبيق مباشرة');$('clipOut').classList.remove('hidden')};
+    v.onended=()=>{Signs.stop(v);this.done()};
+    this.tip('جارٍ فتح المقطع…');
+    const ok=await new Promise(r=>{if(v.readyState>=1)return r(true);v.onloadedmetadata=()=>r(true);setTimeout(()=>r(v.readyState>=1),8000)});
+    if(bad)return;
+    if(!ok||!v.videoWidth){this.tip('تعذّر قراءة هذا المقطع. جرّب مقطعاً بصيغة MP4، أو صوّر من التطبيق مباشرة');return}
+    this.tip('جارٍ تحميل نموذج الإشارات…');
+    try{await Signs.start(v,g=>this.collect(g),(g,h)=>this.live(g,h))}catch{this.tip('تعذّر تحميل نموذج الإشارات، تأكد من الإنترنت');return}
+    v.currentTime=0;this.tip('جارٍ تحليل المقطع…');
+    try{await v.play()}
+    catch(e){
+      if(e&&e.name==='NotAllowedError')this.tip('اضغط زر التشغيل ▶ في المقطع لبدء الترجمة');
+      else if(e&&e.name==='NotSupportedError'){Signs.stop(v);this.tip('صيغة هذا المقطع غير مدعومة. جرّب مقطعاً بصيغة MP4، أو صوّر من التطبيق مباشرة')}
+      else this.tip('تعذّر تشغيل المقطع'+(e&&e.name?' ('+e.name+')':'')+'. اضغط زر التشغيل ▶ في المقطع');
+    }
+  },
+  done(){
+    $('clipReplay').classList.toggle('hidden',!$('clipPlay').getAttribute('src')&&!this.rec);
+    this.signs=[...new Set(this.signs)];this.paint();const t=this.signs.join('، ');$('clipText').value=t;$('clipOut').classList.remove('hidden');
+    this.tip(t?'تمت الترجمة':'لم يتعرّف التطبيق على إشارات. صوّر من جديد أو اكتب الترجمة بنفسك');
+  },
+  close(){
+    Signs.stop($('clipLive'));Signs.stop($('clipPlay'));clearInterval(this.timer);
+    if(this.rec&&this.rec.state!=='inactive'){this.rec.onstop=null;try{this.rec.stop()}catch{}}
+    if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}
+    $('clipPlay').pause();this.reset();$('clip').classList.add('hidden');
+  }
+};
+$('clipStart').onclick=()=>$('clipStart').getAttribute('aria-pressed')==='true'?Clip.stop():Clip.start();
+$('clipFile').onchange=()=>{const f=$('clipFile').files[0];$('clipFile').value='';Clip.fromFile(f)};
+$('clipClose').onclick=()=>Clip.close();
+$('clipReplay').onclick=async()=>{
+  const v=$('clipPlay');if(!v.getAttribute('src')){toast('لا يوجد مقطع لإعادته');return}
+  v.muted=true;v.currentTime=0;v.classList.remove('hidden');$('clipLive').classList.add('hidden');
+  Clip.tip('جارٍ إعادة المقطع…');
+  v.onended=()=>{Signs.stop(v);Clip.done()};
+  try{await Signs.start(v,g=>Clip.collect(g),(g,h)=>Clip.live(g,h))}catch{}
+  try{await v.play()}catch{Clip.tip('اضغط زر التشغيل ▶ في المقطع')}
+};
+$('clipListen').onclick=()=>{const t=$('clipText').value.trim();if(t)say(t);else toast('لا توجد ترجمة بعد')};
+$('clipSend').onclick=()=>{
+  const t=$('clipText').value.trim().slice(0,500);if(!t){toast('لا توجد ترجمة لإرسالها');return}
+  if(Clip.mode==='chat'){
+    if(!conn||!conn.open){toast('الشخص غير متصل الآن، لازم يكون فاتح التطبيق');return}
+    send({t:'chat',text:t,kind:'clip'});addMsg('me',t,'مقطع إشارة');
+  }else deafSaid(t,'مقطع إشارة');
+  Clip.close();toast('تم');
+};
+$('clipChatBtn').onclick=()=>Clip.open('chat');
+$('clipTalkBtn').onclick=()=>{stopTalkCam();Clip.open('talk')};
+
+meIcon();
+showLobby();
+$('copyLink').onclick=()=>{const u=location.href.split('#')[0]+'#call-'+code;navigator.clipboard.writeText(u).then(()=>toast('تم نسخ رابط الدعوة'),()=>toast(u))};
+
+/* ---------- طريقة الاستقبال للسامع ---------- */
+function setHear(h){hearMode=h;store.set('hear',h);document.querySelectorAll('#hearBox button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h))}
+$('hearBox').onclick=e=>{const b=e.target.closest('button');if(b){setHear(b.dataset.h);if(b.dataset.h!=='text')say('سيصلك الكلام بالصوت')}};
+setHear(hearMode);
+
+/* ---------- عرض الإشارات للأصم ---------- */
+function toSigns(t){if(role!=='deaf'||!t)return;$('spCall').classList.remove('hidden');spCall.play(translate(t))}
+
+/* ---------- واجهة القاموس ---------- */
+function renderDict(){
+  $('dList').innerHTML=entries.length?entries.map(e=>`<div class="de">${/^video/.test(e.blob.type)?`<video src="${urlOf(e)}" muted loop autoplay playsinline></video>`:`<img src="${urlOf(e)}" alt="">`}<div><span>${esc(e.word)}</span><button type="button" data-del="${e.id}">حذف</button></div></div>`).join(''):'<p>لم تُضف كلمات بعد.</p>';
+}
+async function loadDict(){try{entries=await DB.all()}catch{entries=[]}buildLex();renderDict()}
+$('dFile').onchange=()=>{const f=$('dFile').files[0];$('dFileLbl').textContent=f?f.name:'اختر صورة أو فيديو'};
+$('dictForm').onsubmit=async e=>{
+  e.preventDefault();const word=$('dWord').value.trim(),f=$('dFile').files[0];
+  if(!word||!f){toast('اكتب الكلمة واختر صورة أو فيديو');return}
+  if(f.size>15e6){toast('الملف كبير، اختر ملفاً أصغر من 15 ميجابايت');return}
+  try{await DB.add({word,norm:norm(word),blob:f})}catch{toast('تعذّر الحفظ في هذا المتصفح');return}
+  $('dWord').value='';$('dFile').value='';$('dFileLbl').textContent='اختر صورة أو فيديو';toast('تمت إضافة «'+word+'»');loadDict();
+};
+$('dList').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=+b.dataset.del;await DB.del(id);if(urls.has(id)){URL.revokeObjectURL(urls.get(id));urls.delete(id)}loadDict()};
+const toData=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+$('dExport').onclick=async()=>{
+  if(!entries.length){toast('القاموس فارغ');return}
+  const data=await Promise.all(entries.map(async e=>({word:e.word,data:await toData(e.blob)})));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({ishara:1,signs:data})],{type:'application/json'}));a.download='ishara-dictionary.json';a.click();
+};
+$('dImport').onchange=async()=>{
+  const f=$('dImport').files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());let n=0;
+    for(const s of j.signs||[]){if(typeof s.word!=='string'||!/^data:(image|video)\//.test(s.data))continue;const blob=await (await fetch(s.data)).blob();await DB.add({word:s.word,norm:norm(s.word),blob});n++}
+    toast('تم استيراد '+n+' إشارة');loadDict();
+  }catch{toast('ملف القاموس غير صالح')}
+  $('dImport').value='';
+};
+$('tryForm').onsubmit=e=>{e.preventDefault();const t=$('tryIn').value.trim();if(t)spTry.play(translate(t))};
+
+route();if(location.hash==='#calls')showRec(true);
+loadDict();
+initPeer();
+}
+</script>
+</body>
+</html>
